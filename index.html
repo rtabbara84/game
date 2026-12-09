@@ -1071,16 +1071,22 @@ function confetti() {
 }
 
 /** Number stepper (− [n] +) used by vote counters, poster and exit ticket. */
-function stepper(initial, onChange, keyAttr) {
+/** maxFn() returns the highest value allowed right now (e.g. students left to vote). */
+function stepper(initial, onChange, maxFn = () => 99) {
   const wrap = document.createElement('span');
   wrap.className = 'stepper';
   wrap.innerHTML = `<button type="button" aria-label="إنقاص">−</button><input type="number" min="0" inputmode="numeric"><button type="button" aria-label="زيادة">+</button>`;
   const [minus, input, plus] = wrap.children;
-  if (keyAttr) plus.dataset.key = keyAttr;
   input.value = initial;
-  const set = v => { v = Math.max(0, Math.min(99, parseInt(v, 10) || 0)); input.value = v; onChange(v); };
+  const set = v => {
+    v = Math.max(0, parseInt(v, 10) || 0);
+    const max = Math.max(0, maxFn());
+    if (v > max) { v = max; sfx.thud(); shake(wrap); }   // never more than the students in class
+    input.value = v;
+    onChange(v);
+  };
   minus.addEventListener('click', () => { sfx.tap(); set(+input.value - 1); });
-  plus.addEventListener('click', () => { sfx.tap(); set(+input.value + 1); });
+  plus.addEventListener('click', () => { if (+input.value < maxFn()) sfx.tap(); set(+input.value + 1); });
   input.addEventListener('change', () => set(input.value));
   input.addEventListener('focus', () => input.select());
   return wrap;
@@ -1138,7 +1144,8 @@ function votePanel(cfg) {
       row.className = 'counter';
       row.innerHTML = `<span class="c-label">${lbl}</span><span class="c-text"></span>`;
       $('.c-text', row).textContent = (cfg.texts && cfg.texts[i]) || '';
-      row.appendChild(stepper(st.votes[i], v => { st.votes[i] = v; updateTotal(); }));
+      row.appendChild(stepper(st.votes[i], v => { st.votes[i] = v; updateTotal(); },
+                              () => S.n - st.votes.reduce((a, b, j) => a + (j === i ? 0 : b), 0)));
       counters.appendChild(row);
     });
     updateTotal();
@@ -1476,7 +1483,7 @@ function buildDrawing() {
   const chips = (box, list) => { box.innerHTML = ''; list.forEach(t => { const c = document.createElement('span'); c.textContent = t; box.appendChild(c); }); };
   chips($('#wbInt'), INT_TRAITS);
   const box = $('#postStepper');
-  box.replaceWith(Object.assign(stepper(S.posted, v => { S.posted = v; }), { id: 'postStepper' }));
+  box.replaceWith(Object.assign(stepper(S.posted, v => { S.posted = v; }, () => S.n), { id: 'postStepper' }));
   $('#postOf').textContent = `مِنْ ${toAr(S.n)}`;
 
 }
@@ -1487,7 +1494,7 @@ $('#toExit').addEventListener('click', () => { go('screen-r5', 5); buildExit(); 
    ========================================================= */
 function buildExit() {
   const box = $('#exitStepper');
-  box.replaceWith(Object.assign(stepper(S.exitCount, v => { S.exitCount = v; paintExit(); }), { id: 'exitStepper' }));
+  box.replaceWith(Object.assign(stepper(S.exitCount, v => { S.exitCount = v; paintExit(); }, () => S.n), { id: 'exitStepper' }));
   paintExit();
 }
 function paintExit() { $('#exitOf').textContent = `مِنْ ${toAr(S.n)}`; }
