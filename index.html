@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سَاعِدْ سَارَةَ فِي إِيجَادِ أُمِّهَا! — نُسْخَةُ الصَّفِّ</title>
+<meta name="description" content="نسخة صفية يقودها المعلم عبر مشاركة الشاشة: الوصف الخارجي والداخلي للأم - الصف الرابع">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. Design tokens
+   ========================================================= */
+:root{
+  --ink:#2D2A4A; --ink-soft:#5B5878;
+  --bg:#FFF7EC; --card:#FFFFFF; --line:#EFE4D3;
+  --primary:#6C4CF1; --primary-dark:#5236D6; --primary-soft:#EEE9FF;
+  --coral:#FF8A5B; --coral-soft:#FFE9DF;
+  --ok:#1F9D63; --ok-soft:#E1F7EC;
+  --hint-soft:#FFF3D6; --heart:#EF4F6B; --sky:#3D8BFD; --sky-soft:#E8F1FF;
+  --radius:22px;
+  --shadow:0 6px 0 rgba(45,42,74,.08), 0 14px 30px rgba(45,42,74,.08);
+  --font-head:'Cairo','Readex Pro','Tahoma',sans-serif;
+  --font-body:'Readex Pro','Cairo','Tahoma',sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--font-body);
+  font-size:clamp(20px,1.55vw + 6px,25px);   /* projector-friendly */
+  line-height:2.1; color:var(--ink);
+  background:
+    radial-gradient(circle at 12% 18%, #FFE3C9 0 5px, transparent 6px) 0 0/90px 90px,
+    radial-gradient(circle at 70% 60%, #E5DEFF 0 4px, transparent 5px) 0 0/110px 110px,
+    var(--bg);
+  min-height:100vh;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--coral);outline-offset:3px;border-radius:14px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* =========================================================
+   2. Top bar
+   ========================================================= */
+.topbar{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:rgba(255,247,236,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--line);padding:6px 16px;
+}
+.topbar-inner{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.progress{flex:1 1 220px;min-width:0}
+.progress-label{font-family:var(--font-head);font-weight:800;font-size:.85em;line-height:2}
+.progress-track{height:11px;background:#EDE3D3;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--primary));border-radius:99px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.chip-btn{
+  min-height:44px;padding:2px 12px;border-radius:99px;border:2px solid var(--line);background:#fff;
+  font-size:.7em;font-weight:600;line-height:2;display:inline-flex;align-items:center;gap:6px;
+}
+.chip-btn:hover{border-color:var(--primary)}
+.chip-btn[aria-pressed="false"]{background:#F3EEE6;color:var(--ink-soft)}
+  display:inline-flex;align-items:center;gap:4px;border-radius:99px;border:2px solid var(--line);
+  background:#fff;font-size:.7em;font-weight:700;line-height:2;padding:0 4px 0 10px;
+}
+
+/* =========================================================
+   3. Layout
+   ========================================================= */
+main{max-width:1240px;margin:0 auto;padding:16px 16px 48px}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes screenIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:2px solid var(--line);padding:clamp(16px,2.4vw,28px)}
+.round-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:18px;align-items:start}
+.aside{position:sticky;top:96px;display:grid;gap:14px;max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain;padding:4px}
+.round-title{
+  font-family:var(--font-head);font-weight:900;font-size:clamp(1.15em,2.4vw,1.45em);line-height:2;
+  margin:0 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.instruction{color:var(--ink-soft);margin:6px 0 12px;font-weight:500}
+  font-size:.72em;color:#6B5A2E;background:#FFF8E6;border:1.5px dashed #EBCB7A;border-radius:12px;
+  padding:2px 12px;margin:8px 0 12px;display:inline-block;line-height:2;
+}
+
+/* ---------- Sara speech row ---------- */
+.sara-row{display:flex;align-items:flex-end;gap:12px;margin:4px 0 14px}
+.sara-row .sara-mini{flex:0 0 auto;width:clamp(76px,9vw,110px)}
+.bubble{
+  position:relative;flex:1;min-width:0;background:var(--primary-soft);border:2px solid #D9CFFF;
+  border-radius:24px 24px 6px 24px;padding:12px 20px;line-height:2.2;font-weight:500;
+}
+.bubble strong{background:linear-gradient(transparent 55%, #FFE08A 55%);font-weight:700;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bubble.cheer{background:var(--ok-soft);border-color:#AEE6C9}
+
+/* ---------- Chat cue ---------- */
+.chat-cue{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--sky-soft);border:2.5px solid #A9C8FF;color:#173E86;border-radius:18px;
+  padding:6px 16px;margin:4px 0 14px;font-weight:700;line-height:2.1;
+}
+.chat-cue b{
+  display:inline-grid;place-items:center;min-width:1.8em;height:1.8em;border-radius:10px;
+  background:#fff;border:2px solid #A9C8FF;font-family:var(--font-head);font-weight:900;line-height:1;
+}
+
+/* =========================================================
+   4. Welcome / setup
+   ========================================================= */
+.welcome{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(16px,3vw,32px);align-items:start}
+.welcome-art{text-align:center}
+.welcome-art svg{width:min(100%,250px);height:auto;filter:drop-shadow(0 10px 18px rgba(45,42,74,.12))}
+.welcome-art .bubble{display:inline-block;margin-bottom:8px}
+h1.title{font-family:var(--font-head);font-weight:900;font-size:clamp(1.5em,3.6vw,2.2em);line-height:1.9;margin:0;color:var(--primary-dark)}
+.info-card{border-radius:18px;padding:10px 16px;border:2px solid var(--line);background:#FFFCF7}
+.info-card h3{font-family:var(--font-head);font-weight:800;font-size:.95em;margin:0;line-height:2}
+.info-card{margin:14px 0 18px}
+.goal-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.goal-list li{display:flex;align-items:center;gap:10px;font-weight:600;line-height:2.1}
+.goal-list li span{font-size:1.3em;line-height:1.6}
+.welcome-main{align-self:center}
+.clues{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.clue{background:#fff;border:2.5px solid #FFD66B;border-radius:99px;padding:0 14px;font-weight:800;line-height:2.2;white-space:nowrap}
+.clue.heart{border-color:#F7A1B5}
+.info-card.goals{background:#F4F0FF;border-color:#D9CFFF}
+  min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;padding:0 10px;width:6em;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:6px 26px;line-height:2.1;
+  border:none;border-radius:18px;font-family:var(--font-head);font-weight:800;font-size:1em;
+  background:var(--primary);color:#fff;box-shadow:0 6px 0 var(--primary-dark);
+  transition:transform .12s,box-shadow .12s,background .2s,opacity .2s;
+}
+.btn:hover{background:#7A5CF5}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--primary-dark)}
+.btn.coral{background:var(--coral);box-shadow:0 6px 0 #E06A3B}
+.btn.coral:hover{background:#FF9A70}
+.btn.ok{background:var(--ok);box-shadow:0 6px 0 #167A4C}
+.btn.sky{background:var(--sky);box-shadow:0 6px 0 #2468D1}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line);min-height:52px;font-size:.9em}
+.btn.small{min-height:50px;padding:4px 16px;font-size:.82em}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.next-row{margin-top:18px;display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap}
+
+/* =========================================================
+   5. Mother cards
+   ========================================================= */
+.mom-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mom-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:720px;margin-inline:auto}
+.mom-card{
+  position:relative;display:flex;flex-direction:column;align-items:center;min-height:52px;padding:12px 10px 8px;
+  background:#fff;border:3px solid var(--line);border-radius:var(--radius);box-shadow:0 5px 0 var(--line);
+  transition:transform .2s,box-shadow .2s,border-color .25s,opacity .4s,filter .4s;
+}
+.mom-card:hover:not(:disabled){transform:translateY(-4px);border-color:#CBBEFF;box-shadow:0 9px 0 #E4DCFF}
+.mom-card svg{width:100%;height:auto;max-width:210px;display:block}
+.mom-name{font-family:var(--font-head);font-weight:800;line-height:2.1;margin-top:4px;padding:2px 16px;border-radius:99px;background:#F7F1E7}
+.num-badge{
+  position:absolute;top:-14px;right:-10px;z-index:2;width:2.2em;height:2.2em;border-radius:50%;
+  display:grid;place-items:center;background:var(--primary);color:#fff;border:4px solid #fff;
+  font-family:var(--font-head);font-weight:900;font-size:1.15em;line-height:1;box-shadow:0 4px 10px rgba(45,42,74,.2);
+}
+.mom-card:disabled{cursor:default}
+.mom-card.glow{border-color:#FFC94D;box-shadow:0 0 0 6px rgba(255,201,77,.35),0 0 28px rgba(255,190,40,.55);animation:glowPulse 1.6s ease-in-out infinite}
+@keyframes glowPulse{50%{box-shadow:0 0 0 10px rgba(255,201,77,.22),0 0 40px rgba(255,190,40,.7)}}
+.mom-card.dim{opacity:.32;filter:grayscale(.9)}
+.mom-card.wrong{border-color:#F3A28F}
+.mom-card.winner{border-color:var(--ok);box-shadow:0 0 0 7px rgba(31,157,99,.25),0 0 34px rgba(31,157,99,.4)}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-1.5deg)}40%{transform:translateX(8px) rotate(1.5deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.mom-say{
+  position:relative;width:100%;background:#FFFCF5;border:2px dashed #E8D9C0;border-radius:18px;
+  padding:8px 14px;margin-bottom:10px;line-height:2.15;font-weight:600;font-size:.95em;
+  min-height:6.3em;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.mom-say::after{content:"";position:absolute;bottom:-12px;right:50%;transform:translateX(50%);border:10px solid transparent;border-top-color:#E8D9C0;border-bottom:0}
+.mom-say.harsh{background:#FFF0EC;border-color:#F6B7A7}.mom-say.harsh::after{border-top-color:#F6B7A7}
+.mom-say.kind{background:#FFF0F4;border-color:#F9B6C6}.mom-say.kind::after{border-top-color:#F9B6C6}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.22)}50%{transform:scale(.95)}}
+.wave{transform-box:view-box;transform-origin:122px 162px;animation:wave 1.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+.fume{animation:fume .9s ease-in-out infinite alternate}
+@keyframes fume{to{opacity:.35;transform:translateY(-2px)}}
+
+/* =========================================================
+   6. Feedback, concept check, discussion
+   ========================================================= */
+.feedback{margin-top:14px;border-radius:18px;padding:10px 18px;line-height:2.2;font-weight:600;display:flex;gap:10px;align-items:flex-start;animation:popIn .35s cubic-bezier(.2,1.4,.4,1) both}
+.feedback .fb-icon{font-size:1.4em;line-height:1.6}
+.feedback.hint{background:var(--hint-soft);border:2px solid #F4D58D;color:#7A4E07}
+.feedback.ok{background:var(--ok-soft);border:2px solid #AEE6C9;color:#11633D}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.check-card,.discuss-card{margin-top:18px;border-radius:var(--radius);padding:clamp(14px,2.4vw,22px);animation:popIn .45s cubic-bezier(.2,1.4,.4,1) both}
+.check-card{background:linear-gradient(180deg,#FFF9F0,#fff);border:3px solid #FFD8A8}
+.discuss-card{background:linear-gradient(180deg,#F1F6FF,#fff);border:3px solid #A9C8FF}
+.check-q{font-family:var(--font-head);font-weight:800;font-size:1.05em;line-height:2.1;margin:0 0 10px}
+.options{display:grid;gap:12px}
+.option{
+  position:relative;display:flex;align-items:center;gap:12px;text-align:right;width:100%;min-height:62px;padding:8px 18px;line-height:2.1;
+  background:#fff;border:3px solid var(--line);border-radius:18px;font-weight:600;transition:border-color .2s,background .2s,transform .15s;
+}
+.option:hover:not(:disabled){border-color:#CBBEFF;transform:translateX(-3px)}
+.option .opt-badge{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-head);font-weight:900;line-height:1}
+.option.correct{border-color:var(--ok);background:var(--ok-soft)}
+.option.correct .opt-badge{background:var(--ok)}
+.option.incorrect{border-color:#F3A28F;background:#FFF3EF}
+.option:disabled{cursor:default}
+.model-answer{margin-top:12px;background:#fff;border:2px solid #A9C8FF;border-radius:16px;padding:8px 16px;font-weight:600;line-height:2.2;animation:popIn .35s both}
+
+/* =========================================================
+   7. Vote panel (aside)
+   ========================================================= */
+.vote-panel{background:#fff;border:3px solid #D9CFFF;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.vote-panel > summary{
+  list-style:none;cursor:pointer;background:var(--primary-soft);padding:6px 16px;
+  font-family:var(--font-head);font-weight:900;line-height:2.1;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.vote-panel > summary::-webkit-details-marker{display:none}
+.vote-panel > summary::after{content:"▾";font-size:.9em;transition:transform .2s}
+.vote-panel:not([open]) > summary::after{transform:rotate(90deg)}
+.vp-body{padding:12px 14px;display:grid;gap:10px}
+.vp-q{font-size:.72em;font-weight:600;color:var(--ink-soft);line-height:2;margin:0}
+.timer-box{display:flex;align-items:center;gap:12px}
+.ring{position:relative;width:76px;height:76px;flex:0 0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:1.25em;line-height:1;direction:ltr}
+.ring .num.long{font-size:.85em}
+.ring-bg{fill:none;stroke:#EFE7FF;stroke-width:9}
+.ring-fg{fill:none;stroke:var(--primary);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.ring.urgent .ring-fg{stroke:var(--coral)}
+.timer-msg{font-size:.74em;font-weight:700;line-height:2}
+.counters{display:grid;gap:6px}
+.counter{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:center;gap:8px}
+.counter .c-label{
+  width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;
+  font-family:var(--font-head);font-weight:900;line-height:1;font-size:.95em;
+}
+.counter .c-text{font-size:.66em;font-weight:600;line-height:1.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:4px;direction:ltr}
+.stepper button{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:900;line-height:1;font-size:1.05em}
+.stepper button:hover{border-color:var(--primary)}
+.stepper input{width:3.1em;height:40px;text-align:center;border-radius:10px;border:2px solid var(--line);font-family:var(--font-head);font-weight:900;font-size:.95em}
+.vp-total{font-size:.72em;font-weight:700;text-align:center;line-height:2}
+.vp-total.over{color:#C2412D}
+.vp-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vp-actions .btn{min-height:52px;padding:2px 8px;font-size:.78em}
+.vp-actions .btn.full{grid-column:1 / -1}
+.chart{display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:2em minmax(0,1fr) 4.4em;align-items:center;gap:8px}
+.bar-row .b-label{width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:#EFE7FF;color:var(--primary-dark);font-family:var(--font-head);font-weight:900;line-height:1;font-size:.9em}
+.bar-track{height:26px;background:#F3EEE6;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#A894FF,var(--primary));transition:width 1s cubic-bezier(.2,.9,.3,1)}
+.bar-row .b-val{font-family:var(--font-head);font-weight:800;font-size:.72em;line-height:1.8;text-align:left;direction:ltr}
+.bar-row.correct .bar-fill{background:linear-gradient(90deg,#6FDCA6,var(--ok))}
+.bar-row.correct .b-label{background:var(--ok);color:#fff}
+.chart-empty{font-size:.7em;color:var(--ink-soft);text-align:center;line-height:2}
+
+/* =========================================================
+   8. Sorting round
+   ========================================================= */
+.sort-stage{display:grid;gap:16px;justify-items:center}
+.sort-count{font-family:var(--font-head);font-weight:800;color:var(--ink-soft);font-size:.85em}
+.trait-card{
+  min-width:min(100%,460px);text-align:center;background:#fff;border:4px solid #FFD8A8;border-radius:26px;
+  padding:16px 30px;font-family:var(--font-head);font-weight:900;font-size:1.6em;line-height:2;
+  box-shadow:0 8px 0 #FFE7C7;animation:popIn .4s cubic-bezier(.2,1.4,.4,1) both;
+}
+.trait-card.fly-ext{animation:flyRight .6s forwards}
+.trait-card.fly-int{animation:flyLeft .6s forwards}
+@keyframes flyRight{to{transform:translate(35%,140px) scale(.3);opacity:0}}
+@keyframes flyLeft{to{transform:translate(-35%,140px) scale(.3);opacity:0}}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.basket{
+  position:relative;min-height:220px;border-radius:26px;padding:14px;text-align:center;
+  border:4px dashed;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .15s,background .2s;
+}
+.basket:hover:not(:disabled){transform:translateY(-3px)}
+.basket.ext{border-color:#FFB48F;background:var(--coral-soft)}
+.basket.int{border-color:#F7A1B5;background:#FFEEF2}
+.basket .b-title{font-family:var(--font-head);font-weight:900;font-size:1.15em;line-height:2}
+.basket .num-badge{top:-16px;right:-12px}
+.basket.ext .num-badge{background:var(--coral)}
+.basket.int .num-badge{background:var(--heart)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{background:#fff;border-radius:99px;padding:0 12px;font-size:.72em;font-weight:700;line-height:2.1;animation:popIn .35s both;border:2px solid transparent}
+.basket.ext .chip{border-color:#FFB48F}
+.basket.int .chip{border-color:#F7A1B5}
+
+/* =========================================================
+   9. Poster, exit ticket
+   ========================================================= */
+.frame-card{background:#fff;border:3px solid #C9BDFF;border-radius:var(--radius);padding:18px 22px;text-align:center}
+.frame{font-family:var(--font-head);font-weight:900;font-size:1.45em;line-height:2.3;margin:0}
+.frame .blank{display:inline-block;min-width:5.5em;border-bottom:4px dotted var(--primary);margin:0 6px;color:var(--primary-dark);font-size:.62em;vertical-align:baseline}
+.example{color:var(--ink-soft);font-size:.85em;margin:6px 0 0}
+.exit-counter{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-weight:700}
+
+/* =========================================================
+   10. Summary dashboard
+   ========================================================= */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0 18px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 14px;text-align:center}
+.tile .t-val{font-family:var(--font-head);font-weight:900;font-size:1.7em;line-height:1.7;color:var(--primary-dark);direction:ltr}
+.tile .t-lbl{font-size:.7em;font-weight:600;color:var(--ink-soft);line-height:2}
+.table-wrap{overflow-x:auto;border-radius:16px;border:2px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.78em;min-width:560px}
+th,td{padding:6px 12px;text-align:right;line-height:2;border-bottom:1.5px solid var(--line)}
+th{background:#F7F1E7;font-family:var(--font-head);font-weight:800}
+tr:last-child td{border-bottom:0}
+.pct{font-family:var(--font-head);font-weight:900;direction:ltr;display:inline-block}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.sum-card{border-radius:20px;border:2px solid var(--line);padding:10px 16px;background:#FFFCF7}
+.sum-card h3{font-family:var(--font-head);font-weight:900;margin:0 0 4px;font-size:.95em;line-height:2}
+.sum-card ul{margin:0;padding-inline-start:20px;font-size:.8em}
+.crit{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.8em;font-weight:600;padding:4px 0;border-bottom:1.5px dashed var(--line);line-height:2}
+.crit:last-child{border-bottom:0}
+
+/* =========================================================
+   11. Drawing round + confetti
+   ========================================================= */
+.draw-steps{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:8px}
+.draw-steps li{display:flex;gap:12px;align-items:flex-start;background:#FFFCF7;border:2px solid var(--line);border-radius:16px;padding:6px 14px;line-height:2.1;font-weight:500}
+.draw-steps b{font-weight:800;color:var(--primary-dark)}
+.draw-steps .en{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block;font-size:.85em;color:var(--ink-soft)}
+.step-num{flex:0 0 auto;width:1.8em;height:1.8em;margin-top:.15em;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-family:var(--font-head);font-weight:900;line-height:1}
+.draw-sample{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,1fr);gap:14px;align-items:stretch;
+  background:repeating-linear-gradient(#fff 0 38px,#EEF3FF 38px 40px);border:3px dashed #C9BDFF;border-radius:var(--radius);padding:14px}
+.ds-col{border-radius:18px;padding:8px 12px;display:flex;flex-direction:column;gap:12px}
+.ds-col.ext{background:rgba(255,233,223,.85);border:2px solid #FFC9AE}
+.ds-col.int{background:rgba(255,238,242,.9);border:2px solid #F9BFCD}
+.ds-col h3{margin:0;font-family:var(--font-head);font-weight:900;font-size:.85em;line-height:2;text-align:center}
+.ds-line{display:block;height:0;border-bottom:3px dotted rgba(45,42,74,.3);margin:10px 6px 4px}
+.ds-frame{min-height:230px;background:#fff;border:4px solid #FFD8A8;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;box-shadow:0 6px 0 #FFE7C7}
+.ds-art svg{width:100%;max-width:150px;height:auto;display:block}
+.ds-cap{font-family:var(--font-head);font-weight:800;font-size:.8em;line-height:2}
+.word-bank{margin-top:14px;border:2px solid var(--line);border-radius:18px;background:#FFFCF7}
+.word-bank summary{cursor:pointer;padding:6px 16px;font-family:var(--font-head);font-weight:800;line-height:2.1}
+.wb-grid{display:grid;grid-template-columns:1fr;gap:12px;padding:0 14px 12px}
+.wb h4{margin:0 0 6px;font-family:var(--font-head);font-weight:800;font-size:.85em;line-height:2}
+.wb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wb-chips span{border-radius:99px;padding:0 12px;font-size:.75em;font-weight:700;line-height:2.1;background:#fff}
+.wb.ext .wb-chips span{border:2px solid #FFB48F}
+.wb.int .wb-chips span{border:2px solid #F7A1B5}
+.post-counter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;font-weight:700}
+.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:70}
+.confetti-layer i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--rot));opacity:.9}}
+
+/* =========================================================
+   12. Responsive
+   ========================================================= */
+@media (max-width:1100px){
+  .round-layout{grid-template-columns:1fr}
+  .aside{position:static;max-height:none;overflow:visible}
+}
+@media (max-width:820px){
+  .welcome,.sum-grid,.wb-grid{grid-template-columns:1fr}
+  .draw-sample{grid-template-columns:1fr}
+  .mom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .mom-grid.two,.baskets{grid-template-columns:1fr}
+  .sara-row{flex-direction:column;align-items:stretch}
+  .sara-row .sara-mini{width:80px;align-self:flex-start}
+  .btn{width:100%}
+  .chip-btn{font-size:.62em}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOP BAR ===================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="progress" aria-live="polite">
+      <div class="progress-label" id="progressLabel">مَرْحَبًا!</div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressTrack">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+    <div class="toggles">
+      <button class="chip-btn" id="tashkeelBtn" aria-pressed="true" type="button"><span aria-hidden="true">🔤</span><span>التَّشْكِيلُ</span></button>
+      <button class="chip-btn" id="muteBtn" aria-pressed="true" type="button"><span aria-hidden="true" id="muteIcon">🔊</span><span>الصَّوْتُ</span></button>
+      <button class="chip-btn" id="fsBtn" type="button"><span aria-hidden="true">⛶</span><span>الشَّاشَةُ</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== SCREEN 0: WELCOME ===================== -->
+  <section class="screen active" id="screen-start" aria-labelledby="mainTitle">
+    <div class="panel welcome">
+      <div class="welcome-art">
+        <div class="bubble">مَرْحَبًا! أَنَا سَارَةُ. سَاعِدُونِي! 👋</div>
+        <div id="saraBig"></div>
+      </div>
+      <div class="welcome-main">
+        <h1 class="title" id="mainTitle">سَاعِدْ سَارَةَ فِي إِيجَادِ أُمِّهَا!</h1>
+        <div class="info-card goals">
+          <h3>🎯 اليَوْمَ نَتَعَلَّمُ:</h3>
+          <ul class="goal-list">
+            <li><span aria-hidden="true">👁️</span>الوَصْفُ الخَارِجِيُّ: مَا نَرَاهُ بِالعَيْنِ.</li>
+            <li><span aria-hidden="true">❤️</span>الوَصْفُ الدَّاخِلِيُّ: مَا نَشْعُرُ بِهِ بِالقَلْبِ.</li>
+            <li><span aria-hidden="true">✍️</span>نَصِفُ أُمَّهَاتِنَا.</li>
+          </ul>
+        </div>
+        <button class="btn coral block next-btn" id="startBtn" type="button">اِبْدَأْ 🚀</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 1: ROUND 1 (EXTERNAL) ===================== -->
+  <section class="screen" id="screen-r1">
+    <div class="round-layout">
+      <div class="panel">
+        <h2 class="round-title" tabindex="-1"><span aria-hidden="true">👁️</span> الجَوْلَةُ ١: الوَصْفُ الخَارِجِيُّ</h2>
+        <div class="sara-row">
+          <div class="sara-mini" data-sara></div>
+          <div class="bubble">
+            <div>مَنْ هِيَ أُمِّي؟ 🤔</div>
+            <div class="clues">
+              <span class="clue">💇‍♀️ شَعْرٌ بُنِّيٌّ قَصِيرٌ</span>
+              <span class="clue">👓 نَظَّارَاتٌ</span>
+              <span class="clue">👚 قَمِيصٌ أَخْضَرُ</span>
+              <span class="clue">😁 اِبْتِسَامَةٌ مُشْرِقَةٌ</span>
+            </div>
+          </div>
+        </div>
+        <div data-cue="4"></div>
+        <div class="mom-grid choice-group" id="r1Grid"></div>
+        <div id="r1Feedback" aria-live="polite"></div>
+        <div id="r1Check"></div>
+      </div>
+      <aside class="aside" data-aside></aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 2: ROUND 2 (INTERNAL) ===================== -->
+  <section class="screen" id="screen-r2">
+    <div class="round-layout">
+      <div class="panel">
+        <h2 class="round-title" tabindex="-1"><span aria-hidden="true">❤️</span> الجَوْلَةُ ٢: الوَصْفُ الدَّاخِلِيُّ</h2>
+        <div class="sara-row">
+          <div class="sara-mini" data-sara></div>
+          <div class="bubble" id="r2Bubble">
+            <div>أَيُّهُمَا أُمِّي؟ 🤔</div>
+            <div class="clues">
+              <span class="clue heart">⏳ صَبُورَةٌ</span>
+              <span class="clue heart">🤗 حَنُونٌ</span>
+              <span class="clue heart">🤝 تُسَاعِدُ الآخَرِينَ</span>
+            </div>
+          </div>
+        </div>
+        <div data-cue="2"></div>
+        <div class="mom-grid two choice-group" id="r2Grid"></div>
+        <div id="r2Feedback" aria-live="polite"></div>
+        <div id="r2Check"></div>
+      </div>
+      <aside class="aside" data-aside></aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3: SORTING ===================== -->
+  <section class="screen" id="screen-r3">
+    <div class="round-layout">
+      <div class="panel">
+        <h2 class="round-title" tabindex="-1"><span aria-hidden="true">🧺</span> الجَوْلَةُ ٣: عَيْنٌ أَمْ قَلْبٌ؟</h2>
+        <div class="sara-row">
+          <div class="sara-mini" data-sara></div>
+          <div class="bubble">أَيْنَ نَضَعُ الصِّفَةَ؟ 👁️ أَمْ ❤️</div>
+        </div>
+        <div data-cue="2"></div>
+        <div class="sort-stage">
+          <div class="sort-count" id="sortCount"></div>
+          <div id="traitSlot"></div>
+          <div class="baskets choice-group" id="baskets">
+            <button type="button" class="basket ext" data-key="1" data-kind="ext">
+              <span class="num-badge">١</span>
+              <span class="b-title">👁️ خَارِجِيٌّ</span>
+              <span class="chips"></span>
+            </button>
+            <button type="button" class="basket int" data-key="2" data-kind="int">
+              <span class="num-badge">٢</span>
+              <span class="b-title">❤️ دَاخِلِيٌّ</span>
+              <span class="chips"></span>
+            </button>
+          </div>
+        </div>
+        <div id="sortFeedback" aria-live="polite"></div>
+        <div class="next-row" id="sortNext"></div>
+      </div>
+      <aside class="aside" data-aside></aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 4: DRAW YOUR MOTHER ===================== -->
+  <section class="screen" id="screen-r4">
+    <div class="round-layout">
+      <div class="panel">
+        <h2 class="round-title" tabindex="-1"><span aria-hidden="true">🎨</span> الجَوْلَةُ ٤: لَوْحَةُ صِفَاتِ أُمَّهَاتِنَا</h2>
+        <div class="sara-row">
+          <div class="sara-mini" data-sara></div>
+          <div class="bubble">اِرْسُمْ أُمَّكَ، وَاكْتُبْ صِفَاتِهَا! ✏️</div>
+        </div>
+
+        <ol class="draw-steps">
+          <li><span class="step-num">١</span><span>✏️ اِرْسُمْ أُمَّكَ.</span></li>
+          <li><span class="step-num">٢</span><span>💗 اُكْتُبْ صِفَاتِهَا الدَّاخِلِيَّةَ.</span></li>
+          <li><span class="step-num">٣</span><span>📸 اُنْشُرْ فِي <b>قَنَاةِ اللُّغَةِ العَرَبِيَّةِ</b> <span class="en">(The Arabic Channel)</span></span></li>
+        </ol>
+
+        <div class="draw-sample" aria-label="نَمُوذَجٌ">
+          <div class="ds-frame" aria-label="مَكَانُ الرَّسْمِ"></div>
+          <div class="ds-col int">
+            <h3>💗 أَصِفُ أُمّي وَصْفًا داخِليًّا بِسَطْرَيْنِ.</h3>
+            <span class="ds-line"></span><span class="ds-line"></span><span class="ds-line"></span>
+          </div>
+        </div>
+
+        <details class="word-bank">
+          <summary>📚 كَلِمَاتٌ تُسَاعِدُكَ</summary>
+          <div class="wb-grid">
+            <div class="wb int"><h4>💗</h4><div class="wb-chips" id="wbInt"></div></div>
+          </div>
+        </details>
+
+        <div class="post-counter">
+          <span>📸 نُشِرَ:</span>
+          <span class="stepper" id="postStepper"></span>
+          <span id="postOf"></span>
+        </div>
+        <div class="next-row"><button type="button" class="btn coral next-btn" id="toExit">بِطَاقَةُ الخُرُوجِ ←</button></div>
+      </div>
+      <aside class="aside" data-aside></aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 5: EXIT TICKET ===================== -->
+  <section class="screen" id="screen-r5">
+    <div class="round-layout">
+      <div class="panel">
+        <h2 class="round-title" tabindex="-1"><span aria-hidden="true">🎟️</span> الجَوْلَةُ ٥: بِطَاقَةُ الخُرُوجِ</h2>
+        <div class="sara-row">
+          <div class="sara-mini" data-sara></div>
+          <div class="bubble">أَكْمِلِ الجُمْلَةَ فِي المُحَادَثَةِ 💬</div>
+        </div>
+        <div class="frame-card">
+          <p class="frame">أُمِّي <span class="blank">👁️ خَارِجِيَّةٌ</span> ، وَهِيَ <span class="blank">❤️ دَاخِلِيَّةٌ</span> .</p>
+          <p class="example">مِثَالٌ: أُمِّي ابْتِسَامَتُهَا مُشْرِقَةٌ، وَهِيَ مُتَعَاوِنَةٌ.</p>
+          <div class="exit-counter">
+            <span>📨 أُرْسِلَ:</span>
+            <span class="stepper" id="exitStepper"></span>
+            <span id="exitOf"></span>
+          </div>
+        </div>
+        <div class="next-row"><button type="button" class="btn ok next-btn" id="toSummary">📊 النَّتَائِجُ</button></div>
+      </div>
+      <aside class="aside" data-aside></aside>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 6: SUMMARY DASHBOARD ===================== -->
+  <section class="screen" id="screen-summary">
+    <div class="panel">
+      <h2 class="round-title" tabindex="-1"><span aria-hidden="true">📊</span> نَتَائِجُ الصَّفِّ</h2>
+      <div class="sara-row">
+        <div class="sara-mini" data-sara></div>
+        <div class="bubble cheer">🎉 شُكْرًا يَا أَبْطَالُ! وَجَدْنَا أُمِّي!</div>
+      </div>
+      <div id="summaryBody"></div>
+      <div class="next-row">
+        <button type="button" class="btn ok" id="csvBtn">📥 تَنْزِيلُ النَّتَائِجِ (CSV)</button>
+        <button type="button" class="btn ghost" id="restartBtn">🔄 مِنْ جَدِيدٍ</button>
+      </div>
+      <div id="csvNote"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* =========================================================
+   STATE
+   ========================================================= */
+const S = {
+  n: 25,                 // students in the session
+  think: 20,             // think-time seconds
+  stats: {},             // per-question vote data { title, labels, votes[], correct[] }
+  sort: [],              // per-trait results { text, kind, firstTry }
+  posted: 0,             // drawings posted on the Arabic channel
+  exitCount: 0,
+  startTime: null
+};
+let activeVP = null;     // vote panel currently shown in the aside
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+const toAr = n => String(n).replace(/\d/g, d => AR_DIGITS[d]);
+const pct = (a, b) => b > 0 ? Math.round(a / b * 100) : null;
+const currentScreen = () => $('.screen.active');
+
+/* =========================================================
+   TASHKEEL TOGGLE
+   Original (fully diacritized) text is remembered per text node.
+   A MutationObserver handles text added later while tashkeel is hidden.
+   ========================================================= */
+const TASHKEEL = /[ً-ٰٟ]/g;
+const stripTashkeel = s => String(s).replace(TASHKEEL, '');
+const originals = new WeakMap();
+let showTashkeel = true;
+
+function applyTashkeel(root = document.body) {
+  if (root.nodeType === 3) root = root.parentNode;
+  if (!root) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      const p = n.parentNode && n.parentNode.nodeName;
+      return (p === 'SCRIPT' || p === 'STYLE') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!originals.has(node)) originals.set(node, node.nodeValue);
+    const orig = originals.get(node);
+    const next = showTashkeel ? orig : stripTashkeel(orig);
+    if (node.nodeValue !== next) node.nodeValue = next;
+  }
+}
+new MutationObserver(muts => {
+  if (showTashkeel) return;
+  muts.forEach(m => m.addedNodes.forEach(n => applyTashkeel(n)));
+}).observe(document.body, { childList: true, subtree: true });
+
+$('#tashkeelBtn').addEventListener('click', e => {
+  showTashkeel = !showTashkeel;
+  e.currentTarget.setAttribute('aria-pressed', String(showTashkeel));
+  applyTashkeel();
+});
+
+/* =========================================================
+   SOUND (Web Audio API — no files)
+   ========================================================= */
+let actx = null, muted = false;
+function audio() {
+  if (muted) return null;
+  if (!actx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    actx = new AC();
+  }
+  if (actx.state === 'suspended') actx.resume();
+  return actx;
+}
+function tone(freq, start = 0, dur = .3, type = 'sine', vol = .14, slideTo = null) {
+  const c = audio(); if (!c) return;
+  const t = c.currentTime + start;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type;
+  o.frequency.setValueAtTime(freq, t);
+  if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+  g.gain.setValueAtTime(.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + .02);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + .05);
+}
+const sfx = {
+  tap()     { tone(660, 0, .08, 'sine', .05); },
+  tick()    { tone(1200, 0, .06, 'square', .04); },
+  chime()   { tone(880, 0, .45, 'sine', .12); tone(1318.5, .11, .6, 'sine', .1); },
+  thud()    { tone(170, 0, .22, 'triangle', .18, 70); },
+  whoosh()  { tone(300, 0, .35, 'sawtooth', .035, 1400); },
+  fanfare() {
+    [523.25, 659.25, 783.99].forEach((f, i) => tone(f, i * .13, .25, 'triangle', .12));
+    tone(1046.5, .42, .9, 'triangle', .14); tone(659.25, .42, .9, 'sine', .07); tone(783.99, .42, .9, 'sine', .07);
+  }
+};
+$('#muteBtn').addEventListener('click', e => {
+  muted = !muted;
+  e.currentTarget.setAttribute('aria-pressed', String(!muted));
+  $('#muteIcon').textContent = muted ? '🔇' : '🔊';
+  if (!muted) sfx.tap();
+});
+
+/* ---------- Fullscreen ---------- */
+function toggleFullscreen() {
+  const d = document;
+  if (!d.fullscreenElement && d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(() => {});
+  else if (d.exitFullscreen && d.fullscreenElement) d.exitFullscreen();
+}
+$('#fsBtn').addEventListener('click', toggleFullscreen);
+
+/* =========================================================
+   INLINE SVG ILLUSTRATIONS (shared with the individual version)
+   ========================================================= */
+const SKIN = '#F6CBA8', SKIN_SHADE = '#E8AE87';
+
+/** Sara: a cheerful girl with pigtails, waving. */
+function saraSVG() {
+  return `
+<svg viewBox="0 0 200 240" role="img" aria-label="سارة تلوّح بيدها" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="100" cy="234" rx="60" ry="6" fill="rgba(45,42,74,.10)"/>
+  <!-- pigtails + bows -->
+  <circle cx="52" cy="84" r="21" fill="#5A3825"/>
+  <circle cx="148" cy="84" r="21" fill="#5A3825"/>
+  <path d="M40 58 l12 8 -12 8z M64 58 l-12 8 12 8z" fill="#FF5C93"/><circle cx="52" cy="66" r="4" fill="#E0407A"/>
+  <path d="M136 58 l12 8 -12 8z M160 58 l-12 8 12 8z" fill="#FF5C93"/><circle cx="148" cy="66" r="4" fill="#E0407A"/>
+  <path d="M58 98 Q54 44 100 42 Q146 44 142 98 Z" fill="#5A3825"/>
+  <!-- dress -->
+  <rect x="91" y="124" width="18" height="24" rx="6" fill="${SKIN_SHADE}"/>
+  <path d="M60 236 L74 158 Q100 146 126 158 L140 236 Z" fill="#FF7AA8"/>
+  <path d="M84 150 Q100 162 116 150" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="90" cy="190" r="4" fill="#fff" opacity=".8"/><circle cx="112" cy="204" r="4" fill="#fff" opacity=".8"/>
+  <circle cx="98" cy="220" r="4" fill="#fff" opacity=".8"/><circle cx="118" cy="178" r="4" fill="#fff" opacity=".8"/>
+  <!-- arms -->
+  <path d="M78 164 Q62 188 66 208" fill="none" stroke="${SKIN}" stroke-width="12" stroke-linecap="round"/>
+  <g class="wave">
+    <path d="M122 162 Q148 148 156 120" fill="none" stroke="${SKIN}" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="157" cy="112" r="10" fill="${SKIN}"/>
+  </g>
+  <!-- head -->
+  <circle cx="62" cy="96" r="7" fill="${SKIN}"/><circle cx="138" cy="96" r="7" fill="${SKIN}"/>
+  <circle cx="100" cy="92" r="40" fill="${SKIN}"/>
+  <path d="M62 88 Q64 52 100 52 Q136 52 138 88 Q122 70 104 74 Q96 64 84 72 Q72 74 62 88Z" fill="#5A3825"/>
+  <ellipse cx="85" cy="95" rx="5.5" ry="6.5" fill="#2B2B2B"/><circle cx="87" cy="93" r="2" fill="#fff"/>
+  <ellipse cx="115" cy="95" rx="5.5" ry="6.5" fill="#2B2B2B"/><circle cx="117" cy="93" r="2" fill="#fff"/>
+  <path d="M77 83 Q84 78 92 82 M108 82 Q116 78 123 83" fill="none" stroke="#5A3825" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="74" cy="108" rx="7" ry="4.5" fill="#FF9AA8" opacity=".6"/>
+  <ellipse cx="126" cy="108" rx="7" ry="4.5" fill="#FF9AA8" opacity=".6"/>
+  <path d="M86 110 Q100 128 114 110 Z" fill="#B23A4A"/>
+  <path d="M88 111 L112 111 L110.5 114.5 Q100 117 89.5 114.5Z" fill="#fff"/>
+</svg>`;
+}
+
+/**
+ * Detailed mother illustration generator.
+ * o.hair: 'long' | 'bob' | 'curly'    o.hairColor   o.brow (optional brow colour)
+ * o.shirt   o.neck: 'collar' | 'round' | 'vneck'
+ * o.glasses: bool   o.earrings: 'hoop' | 'pearl' | null   o.iris
+ * o.mood: 'smile' | 'bright' | 'impatient' | 'warm'
+ */
+let svgUid = 0;
+/** Skin palettes: gradient highlight / base, neck, ears and line (nose, creases). */
+const SKIN_TONES = {
+  light: { hi: '#FCDCBF', lo: '#F0BC95', neck: '#EDB48E', ear: '#F3C4A0', line: '#D99C76' },
+  fair:  { hi: '#FFE8D6', lo: '#F7CDB0', neck: '#F0BE9E', ear: '#F9D5BE', line: '#DCA486' },
+  warm:  { hi: '#F6CDA6', lo: '#E3A97C', neck: '#D99B6E', ear: '#E9B48A', line: '#C08159' },
+  tan:   { hi: '#E6B48A', lo: '#C68A5E', neck: '#BB8055', ear: '#D09A6E', line: '#A06943' }
+};
+
+/** Lighten (amt > 0) or darken (amt < 0) a #rrggbb colour. */
+function shade(hex, amt) {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => Math.max(0, Math.min(255, ((n >> s) & 255) + Math.round(255 * amt)));
+  return '#' + ((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0');
+}
+
+function motherSVG(o) {
+  const u = 'mom' + (++svgUid);              // unique ids for gradients / clip paths
+  const mood = o.mood;
+  const sk = SKIN_TONES[o.skin] || SKIN_TONES.light;
+  const NECK_SKIN = sk.neck, SKIN_LINE = sk.line;
+  const frame = o.frame || '#34345A';
+  const hc = o.hairColor, hl = shade(hc, .16), hd = shade(hc, -.1);
+  const sd = shade(o.shirt, -.14), sl = shade(o.shirt, .1);
+  const brow = o.brow || shade(hc, -.04);
+
+  /* ---------- hair: back layer + front layer ---------- */
+  let hairBack = '', hairFront = '';
+  if (o.hair === 'long') {
+    hairBack = `<path d="M58 100 C52 50 76 32 100 32 C124 32 148 50 142 100 C146 140 150 176 154 208 C128 218 72 218 46 208 C50 176 54 140 58 100Z" fill="url(#${u}h)"/>`;
+    hairFront = `
+      <path d="M60 98 C58 62 78 42 100 42 C122 42 142 62 140 98 C136 76 120 60 100 58 C80 60 64 76 60 98Z" fill="url(#${u}h)"/>
+      <path d="M62 90 C55 130 57 172 66 208 L84 203 C75 170 70 132 69 100Z" fill="url(#${u}h)"/>
+      <path d="M138 90 C145 130 143 172 134 208 L116 203 C125 170 130 132 131 100Z" fill="url(#${u}h)"/>
+      <path d="M100 43 L100 58" stroke="${hd}" stroke-width="2"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round">
+        <path d="M82 51 C72 61 67 75 66 89"/><path d="M118 51 C128 61 133 75 134 89"/>
+        <path d="M66 122 C64 147 66 170 72 196"/><path d="M134 122 C136 147 135 167 130 192"/>
+      </g>`;
+  } else if (o.hair === 'bob') {
+    hairBack = `<path d="M55 106 C49 56 74 36 100 36 C126 36 151 56 145 106 C147 128 145 142 136 148 L64 148 C55 142 53 128 55 106Z" fill="url(#${u}h)"/>`;
+    hairFront = `
+      <path d="M60 102 C56 64 76 42 102 42 C127 42 145 62 140 102 C138 86 131 72 119 64 C106 80 84 90 60 102Z" fill="url(#${u}h)"/>
+      <path d="M61 94 C57 118 59 136 70 146 L75 143 C68 128 66 112 68 98Z" fill="${hd}"/>
+      <path d="M139 94 C143 118 141 136 130 146 L125 143 C132 128 134 112 132 98Z" fill="${hd}"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round">
+        <path d="M84 52 C96 48 110 50 120 58"/><path d="M70 74 C76 65 84 59 92 56"/>
+      </g>`;
+  } else if (o.hair === 'pixie') {
+    hairBack = `<path d="M57 104 C51 58 76 37 100 37 C124 37 149 58 143 104 L139 104 C137 82 121 60 100 60 C79 60 63 82 61 104Z" fill="url(#${u}h)"/>`;
+    hairFront = `
+      <path d="M61 100 C57 64 78 44 101 44 C125 44 143 62 140 98 C132 80 116 72 96 74 C82 76 70 86 61 100Z" fill="url(#${u}h)"/>
+      <path d="M64 90 C72 68 94 57 122 60 C106 64 88 72 77 90Z" fill="${hd}"/>
+      <path d="M61 96 L61 113 Q63 115 66 112 L66 99Z M139 96 L139 113 Q137 115 134 112 L134 99Z" fill="${hd}"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round">
+        <path d="M78 56 C90 50 106 50 118 55"/><path d="M68 80 C74 70 82 64 90 61"/>
+      </g>`;
+  } else { // curly
+    const f = n => n.toFixed(1);
+    const curl = (cx, cy, r) =>
+      `<circle cx="${f(cx)}" cy="${f(cy)}" r="${r}" fill="url(#${u}h)" stroke="${hd}" stroke-width="1.5"/>` +
+      `<path d="M${f(cx - r * .45)} ${f(cy - r * .1)} a${f(r * .45)} ${f(r * .45)} 0 0 1 ${f(r * .8)} ${f(-r * .25)}" fill="none" stroke="${hl}" stroke-width="2" stroke-linecap="round"/>`;
+    const back = [];
+    for (let i = 0; i <= 13; i++) {
+      const a = (-50 + i * 280 / 13) * Math.PI / 180;
+      back.push(curl(100 + 46 * Math.cos(a), 96 - 46 * Math.sin(a), 18));
+    }
+    back.push(curl(54, 140, 17), curl(146, 140, 17), curl(60, 164, 15), curl(140, 164, 15));
+    hairBack = back.join('');
+    const front = [];
+    for (let i = 0; i <= 6; i++) {
+      const a = (25 + i * 130 / 6) * Math.PI / 180;
+      front.push(curl(100 + 38 * Math.cos(a), 92 - 38 * Math.sin(a), 11));
+    }
+    hairFront = front.join('');
+  }
+
+  const clip = !o.clip ? '' : `
+    <g transform="translate(128 62)">
+      <circle r="4.5" cx="0" cy="-5" fill="#FF8FB1"/><circle r="4.5" cx="5" cy="0" fill="#FF8FB1"/>
+      <circle r="4.5" cx="0" cy="5" fill="#FF8FB1"/><circle r="4.5" cx="-5" cy="0" fill="#FF8FB1"/>
+      <circle r="3" fill="#FFD84D"/>
+    </g>`;
+
+  /* ---------- neckline ---------- */
+  let neckline = '';
+  if (o.neck === 'collar') {          // button-up shirt with a collar
+    neckline = `
+      <path d="M86 166 L100 186 L114 166Z" fill="${NECK_SKIN}"/>
+      <path d="M80 163 L100 186 L90 197 L73 172Z" fill="${sl}" stroke="${sd}" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M120 163 L100 186 L110 197 L127 172Z" fill="${sl}" stroke="${sd}" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M100 187 V230" stroke="${sd}" stroke-width="2"/>
+      <g fill="#fff" stroke="${sd}" stroke-width="1"><circle cx="104" cy="201" r="2.6"/><circle cx="104" cy="215" r="2.6"/></g>`;
+  } else if (o.neck === 'round') {    // blouse with a scoop neck + gathers
+    neckline = `
+      <path d="M80 166 Q100 190 120 166Z" fill="${NECK_SKIN}"/>
+      <path d="M78 165 Q100 192 122 165" fill="none" stroke="${sd}" stroke-width="3.5" stroke-linecap="round"/>
+      <g stroke="${sd}" stroke-width="1.5" opacity=".55" stroke-linecap="round">
+        <path d="M88 186 l-3 9"/><path d="M100 190 v10"/><path d="M112 186 l3 9"/>
+      </g>`;
+  } else {                            // v-neck + necklace
+    neckline = `
+      <path d="M84 166 L100 196 L116 166Z" fill="${NECK_SKIN}"/>
+      <path d="M83 165 L100 197 L117 165" fill="none" stroke="${sd}" stroke-width="3" stroke-linejoin="round"/>
+      ${o.necklace === false ? '' : `<path d="M89 168 Q100 186 111 168" fill="none" stroke="#D9A43B" stroke-width="1.6"/>
+      <circle cx="100" cy="184" r="3.2" fill="#E9B949" stroke="#C48E28" stroke-width="1"/>`}`;
+  }
+
+  /* ---------- eyes ---------- */
+  const eye = (cx, side) => {
+    const dir = cx < 100 ? -1 : 1;     // outer corner direction
+    const outer = cx + dir * 10, inner = cx - dir * 10;
+    const sclera = `M${cx - 9} 100 Q${cx} 92 ${cx + 9} 100 Q${cx} 105 ${cx - 9} 100Z`;
+    let s = `<clipPath id="${u}e${side}"><path d="${sclera}"/></clipPath>
+      <path d="${sclera}" fill="#fff"/>
+      <g clip-path="url(#${u}e${side})">
+        <circle cx="${cx}" cy="99.5" r="4.4" fill="${o.iris}"/>
+        <circle cx="${cx}" cy="99.5" r="2.1" fill="#1B1B1B"/>
+        <circle cx="${cx + 1.6}" cy="98" r="1.3" fill="#fff"/>`;
+    if (mood === 'impatient') {        // heavy, slanted lid
+      s += `<path d="M${outer} 96.5 L${inner} 100.5 L${inner} 88 L${outer} 88Z" fill="${sk.ear}"/>`;
+    }
+    s += `</g>`;
+    s += mood === 'impatient'
+      ? `<path d="M${outer} 96.5 L${inner} 100.5" stroke="#3A2A24" stroke-width="2.4" stroke-linecap="round"/>`
+      : `<path d="M${cx - 10} 100 Q${cx} 91 ${cx + 10} 99.6" fill="none" stroke="#3A2A24" stroke-width="2.4" stroke-linecap="round"/>`;
+    // eyelashes at the outer corner
+    s += `<path d="M${cx + dir * 9} 98.5 l${dir * 4} -3 M${cx + dir * 6} 95.5 l${dir * 3} -3.6" stroke="#3A2A24" stroke-width="1.8" stroke-linecap="round"/>`;
+    if (mood === 'warm' || mood === 'bright') {   // happy crease under the eye
+      s += `<path d="M${cx - 6} 105.5 Q${cx} 108 ${cx + 6} 105.5" fill="none" stroke="${SKIN_LINE}" stroke-width="1.4" stroke-linecap="round"/>`;
+    }
+    // eyebrow
+    if (mood === 'impatient') {
+      s += `<path d="M${inner} 90 L${outer} 83" stroke="${brow}" stroke-width="3.6" stroke-linecap="round"/>`;
+    } else {
+      const lift = mood === 'warm' ? 80 : 82;
+      s += `<path d="M${inner} 88 Q${cx} ${lift} ${outer} 87" fill="none" stroke="${brow}" stroke-width="3.2" stroke-linecap="round"/>`;
+    }
+    return s;
+  };
+
+  /* ---------- mouth ---------- */
+  let mouth;
+  if (mood === 'smile') {
+    mouth = `<path d="M89 124 Q100 133 111 124" fill="none" stroke="#B24555" stroke-width="3" stroke-linecap="round"/>
+             <path d="M94 129.5 Q100 132.5 106 129.5" fill="none" stroke="#E07A88" stroke-width="2" stroke-linecap="round" opacity=".7"/>`;
+  } else if (mood === 'impatient') {
+    mouth = `<path d="M90 130 Q100 124 110 130" fill="none" stroke="#A8404E" stroke-width="3.2" stroke-linecap="round"/>`;
+  } else {
+    const lip = 'M86 121 Q100 120 114 121 Q111 136 100 137 Q89 136 86 121Z';
+    mouth = `<path d="${lip}" fill="#8E2A3A"/>
+             <path d="M88 122 Q100 121 112 122 L111 126 Q100 127.5 89 126Z" fill="#fff"/>
+             <ellipse cx="100" cy="132" rx="6" ry="3" fill="#E07080"/>
+             <path d="${lip}" fill="none" stroke="#C4505E" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+
+  const blushOpacity = { smile: .35, bright: .45, warm: .65, impatient: 0 }[mood];
+  const blush = blushOpacity ? `<g fill="#F4949C" opacity="${blushOpacity}">
+      <ellipse cx="76" cy="115" rx="8" ry="5"/><ellipse cx="124" cy="115" rx="8" ry="5"/></g>` : '';
+
+  const earrings = o.earrings === 'hoop'
+    ? `<g fill="none" stroke="#E2B04A" stroke-width="2.2"><circle cx="62" cy="117" r="5"/><circle cx="138" cy="117" r="5"/></g>`
+    : o.earrings === 'drop'
+      ? `<g stroke="#E2B04A" stroke-width="1.6"><path d="M62 111 v6 M138 111 v6"/></g>
+         <g fill="#2FA36B" stroke="#E2B04A" stroke-width="1.2"><path d="M62 117 l3 4 -3 4 -3 -4z"/><path d="M138 117 l3 4 -3 4 -3 -4z"/></g>`
+    : o.earrings === 'pearl'
+      ? `<g fill="#FFFDF7" stroke="#D8D2C4" stroke-width="1"><circle cx="62" cy="113" r="3"/><circle cx="138" cy="113" r="3"/></g>`
+      : '';
+
+  const lenses = o.lens === 'round'
+    ? `<circle cx="84" cy="99" r="11.5"/><circle cx="116" cy="99" r="11.5"/>`
+    : `<rect x="72" y="89.5" width="24" height="19" rx="7"/><rect x="104" y="89.5" width="24" height="19" rx="7"/>`;
+  const glasses = !o.glasses ? '' : `
+    <g fill="rgba(200,225,255,.18)" stroke="${frame}" stroke-width="2.8">${lenses}</g>
+    <path d="M96 96.5 Q100 93.5 104 96.5 M72 95.5 L63 93.5 M128 95.5 L137 93.5" fill="none" stroke="${frame}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M76 94 L81 92 M108 94 L113 92" stroke="#fff" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>`;
+
+  /* ---------- behaviour extras (round 2) ---------- */
+  let extra = '';
+  if (mood === 'impatient') {
+    extra = `
+      <path d="M44 214 C70 196 112 198 150 208 L152 224 C112 214 72 212 46 230Z" fill="${sd}"/>
+      <path d="M156 214 C130 196 88 198 50 208 L48 224 C88 214 128 212 154 230Z" fill="${o.shirt}" stroke="${sd}" stroke-width="1.5"/>
+      <ellipse cx="155" cy="213" rx="7" ry="8" fill="${NECK_SKIN}"/><ellipse cx="45" cy="213" rx="7" ry="8" fill="${NECK_SKIN}"/>
+      <g class="fume" stroke="#E0473F" stroke-width="4" stroke-linecap="round">
+        <path d="M152 50 l9 -9"/><path d="M156 62 l13 -2"/><path d="M146 40 l2 -12"/>
+      </g>
+      <g transform="translate(28 34)">
+        <circle r="14" fill="#fff" stroke="#E0473F" stroke-width="3"/>
+        <path d="M0 0 V-8 M0 0 L6 3" stroke="#2D2A4A" stroke-width="2.5" stroke-linecap="round"/>
+      </g>`;
+  } else if (mood === 'warm') {
+    extra = `
+      <g transform="translate(110 190) rotate(-10)">
+        <rect width="40" height="29" rx="3" fill="#4C7BD9"/>
+        <rect x="3" y="3" width="34" height="23" rx="1.5" fill="#fff"/>
+        <path d="M20 3 V26" stroke="#4C7BD9" stroke-width="2"/>
+        <path d="M7 9 H16 M7 14 H16 M7 19 H14 M24 9 H33 M24 14 H33 M24 19 H31" stroke="#B9C7E6" stroke-width="1.6"/>
+      </g>
+      <ellipse cx="114" cy="216" rx="7" ry="6" fill="${NECK_SKIN}"/><ellipse cx="150" cy="208" rx="7" ry="6" fill="${NECK_SKIN}"/>
+      <path class="beat" d="M184 50 C184 41 173 37 169 46 C165 37 154 41 154 50 C154 61 169 68 169 71 C169 68 184 61 184 50Z" fill="#EF4F6B"/>
+      <path class="beat" style="animation-delay:.3s" d="M36 40 C36 35 30 33 28 38 C26 33 20 35 20 40 C20 46 28 50 28 52 C28 50 36 46 36 40Z" fill="#FF8FA6"/>`;
+  }
+
+  return `
+<svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hl}"/><stop offset="1" stop-color="${hd}"/></linearGradient>
+    <linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sl}"/><stop offset="1" stop-color="${sd}"/></linearGradient>
+    <radialGradient id="${u}s" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="${sk.hi}"/><stop offset="1" stop-color="${sk.lo}"/></radialGradient>
+  </defs>
+  <ellipse cx="100" cy="226" rx="70" ry="5" fill="rgba(45,42,74,.08)"/>
+  ${hairBack}
+  <!-- torso -->
+  <path d="M28 230 C30 194 50 174 80 166 L120 166 C150 174 170 194 172 230Z" fill="url(#${u}c)"/>
+  <path d="M58 182 C54 198 52 214 52 230 M142 182 C146 198 148 214 148 230" fill="none" stroke="${sd}" stroke-width="2" opacity=".6"/>
+  <!-- neck -->
+  <path d="M87 132 L87 166 Q100 176 113 166 L113 132Z" fill="${NECK_SKIN}"/>
+  <path d="M87 134 L113 134 L113 141 Q100 153 87 141Z" fill="${SKIN_LINE}" opacity=".45"/>
+  ${neckline}
+  <!-- ears -->
+  <ellipse cx="62" cy="102" rx="7" ry="10" fill="${sk.ear}"/><ellipse cx="138" cy="102" rx="7" ry="10" fill="${sk.ear}"/>
+  <path d="M63.5 97 Q59 102 63.5 108 M136.5 97 Q141 102 136.5 108" fill="none" stroke="${SKIN_LINE}" stroke-width="1.6" stroke-linecap="round"/>
+  ${earrings}
+  <!-- face -->
+  <path d="M63 98 C63 68 80 54 100 54 C120 54 137 68 137 98 C137 126 121 146 100 146 C79 146 63 126 63 98Z" fill="url(#${u}s)"/>
+  ${blush}
+  ${eye(84, 'l')}
+  ${eye(116, 'r')}
+  <path d="M101 102 Q99 112 95 116 Q99 119 104 117" fill="none" stroke="${SKIN_LINE}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  ${mouth}
+  ${glasses}
+  ${hairFront}
+  ${clip}
+  ${extra}
+</svg>`;
+}
+
+/* Mother definitions (round 1). Four distinct women; mothers 2 and 3 look different
+   but BOTH fit every word of the external clue (short brown hair, glasses, green shirt,
+   bright smile), so the external clue alone cannot decide between them. */
+const MOTHERS = [
+  { id: 1, label: 'الأُمُّ (١)', match: false, mood: 'smile', skin: 'warm',
+    hair: 'long', hairColor: '#2A2228', shirt: '#E5484D', neck: 'round', glasses: false, earrings: null, iris: '#5B3A29',
+    a11y: 'الأم ١: شعر أسود طويل، بلا نظارات، قميص أحمر' },
+  { id: 2, label: 'الأُمُّ (٢)', match: true, mood: 'bright', skin: 'light',
+    hair: 'bob', hairColor: '#7A4A2A', shirt: '#2FA36B', neck: 'collar', glasses: true, lens: 'rect', frame: '#34345A',
+    earrings: 'pearl', iris: '#6B4226',
+    a11y: 'الأم ٢: شعر بني قصير مستقيم، نظارات مستطيلة، قميص أخضر بياقة، ابتسامة مشرقة' },
+  { id: 3, label: 'الأُمُّ (٣)', match: true, mood: 'bright', skin: 'tan',
+    hair: 'pixie', hairColor: '#8A5532', clip: true, shirt: '#3BAA5E', neck: 'vneck', necklace: false,
+    glasses: true, lens: 'round', frame: '#9A3B2E', earrings: 'drop', iris: '#3E2A1C',
+    a11y: 'الأم ٣: شعر بني قصير جدا مع مشبك وردي، نظارات دائرية، قميص أخضر، ابتسامة مشرقة' },
+  { id: 4, label: 'الأُمُّ (٤)', match: false, mood: 'smile', skin: 'fair',
+    hair: 'curly', hairColor: '#EBC46A', brow: '#B8893A', shirt: '#FFB627', neck: 'vneck', glasses: true, earrings: 'hoop', iris: '#3D7FB5',
+    a11y: 'الأم ٤: شعر أشقر مجعد، نظارات، قميص أصفر' }
+];
+
+
+/* =========================================================
+   NAVIGATION & PROGRESS
+   ========================================================= */
+const STEP_LABELS = [
+  'مَرْحَبًا!',
+  '⭐ ١ مِنْ ٥', '⭐ ٢ مِنْ ٥', '⭐ ٣ مِنْ ٥', '⭐ ٤ مِنْ ٥', '⭐ ٥ مِنْ ٥',
+  '🎉 أَحْسَنْتُمْ!'
+];
+function go(id, step) {
+  stopTimer();
+  $$('.screen').forEach(s => s.classList.remove('active'));
+  const el = $('#' + id);
+  el.classList.add('active');
+  $('#progressLabel').textContent = STEP_LABELS[step];
+  $('#progressFill').style.width = Math.min(step, 5) / 5 * 100 + '%';
+  $('#progressTrack').setAttribute('aria-valuenow', Math.min(step, 5));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const h = $('h2[tabindex]', el);
+  if (h) setTimeout(() => h.focus({ preventScroll: true }), 350);
+}
+
+/* =========================================================
+   SHARED UI HELPERS
+   ========================================================= */
+function shake(el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+function showFeedback(container, type, text) {
+  container.innerHTML = '';
+  const box = document.createElement('div');
+  box.className = 'feedback ' + type;
+  box.innerHTML = `<span class="fb-icon" aria-hidden="true">${type === 'ok' ? '🌟' : '💡'}</span><span></span>`;
+  box.lastChild.textContent = text;
+  container.appendChild(box);
+}
+
+/** "Type a number in the chat" banner. */
+function chatCue(count) {
+  const nums = Array.from({ length: count }, (_, i) => `<b>${i + 1}</b>`).join(' ');
+  return `<div class="chat-cue">💬 اُكْتُبْ رَقْمًا: ${nums}</div>`;
+}
+
+function confetti() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#6C4CF1', '#FF8A5B', '#FFC94D', '#1F9D63', '#EF4F6B', '#4CC9F0'];
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  for (let i = 0; i < 120; i++) {
+    const p = document.createElement('i');
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+    p.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    p.style.animationDelay = (Math.random() * .5) + 's';
+    if (i % 3 === 0) { p.style.width = '12px'; p.style.height = '12px'; p.style.borderRadius = '50%'; }
+    layer.appendChild(p);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 4800);
+}
+
+/** Number stepper (− [n] +) used by vote counters, poster and exit ticket. */
+function stepper(initial, onChange, keyAttr) {
+  const wrap = document.createElement('span');
+  wrap.className = 'stepper';
+  wrap.innerHTML = `<button type="button" aria-label="إنقاص">−</button><input type="number" min="0" inputmode="numeric"><button type="button" aria-label="زيادة">+</button>`;
+  const [minus, input, plus] = wrap.children;
+  if (keyAttr) plus.dataset.key = keyAttr;
+  input.value = initial;
+  const set = v => { v = Math.max(0, Math.min(99, parseInt(v, 10) || 0)); input.value = v; onChange(v); };
+  minus.addEventListener('click', () => { sfx.tap(); set(+input.value - 1); });
+  plus.addEventListener('click', () => { sfx.tap(); set(+input.value + 1); });
+  input.addEventListener('change', () => set(input.value));
+  input.addEventListener('focus', () => input.select());
+  return wrap;
+}
+
+/* =========================================================
+   THINK TIMER (one at a time)
+   ========================================================= */
+let timer = null;
+const RING_LEN = 2 * Math.PI * 30;
+function stopTimer() { if (timer) { clearInterval(timer.id); timer = null; } }
+
+const THINK_MSGS = ['🤫 فَكِّرْ...', '💬 اُكْتُبِ الآنَ!'];
+const clock = n => n >= 60 ? toAr(`${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`) : toAr(n);
+
+function startTimer(box, seconds = S.think, msgs = THINK_MSGS) {
+  stopTimer();
+  audio();
+  const ring = $('.ring', box), num = $('.num', box), fg = $('.ring-fg', box), msg = $('.timer-msg', box);
+  let left = seconds;
+  num.classList.toggle('long', seconds >= 60);
+  const paint = () => {
+    num.textContent = clock(left);
+    fg.style.strokeDashoffset = RING_LEN * (1 - left / seconds);
+    ring.classList.toggle('urgent', left <= 5);
+  };
+  msg.textContent = msgs[0];
+  fg.style.transition = 'none'; paint(); void fg.offsetWidth; fg.style.transition = '';
+  timer = { id: setInterval(() => {
+    left--;
+    paint();
+    if (left > 0 && left <= 3) sfx.tick();
+    if (left <= 0) {
+      stopTimer();
+      sfx.chime();
+      msg.textContent = msgs[1];
+    }
+  }, 1000) };
+}
+
+function timerHTML() {
+  return `<div class="timer-box">
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="30"/>
+        <circle class="ring-fg" cx="38" cy="38" r="30" stroke-dasharray="${RING_LEN}" stroke-dashoffset="0"/></svg>
+        <span class="num">${toAr(S.think)}</span></div>
+      <div class="timer-msg" aria-live="polite"></div>
+    </div>`;
+}
+
+/* =========================================================
+   VOTE PANEL (lives in the aside of the current screen)
+   cfg: { qid, title, labels:[short], texts:[long], correct:[idx], track:true, seconds, msgs }
+   ========================================================= */
+function votePanel(cfg) {
+  const track = cfg.track !== false;
+  if (track && !S.stats[cfg.qid]) {
+    S.stats[cfg.qid] = { title: cfg.title, labels: cfg.labels, texts: cfg.texts || cfg.labels,
+                         votes: cfg.labels.map(() => 0), correct: cfg.correct || [] };
+  }
+  const st = S.stats[cfg.qid];
+  const el = document.createElement('details');
+  el.className = 'vote-panel';
+  el.open = true;
+  el.innerHTML = `
+    <summary>${track ? '🗳️ التَّصْوِيتُ' : '⏱️ المُؤَقِّتُ'}</summary>
+    <div class="vp-body">
+      ${timerHTML()}
+      ${track ? '<div class="counters"></div><div class="vp-total"></div>' : ''}
+      <div class="vp-actions">
+        <button type="button" class="btn small full" data-act="timer">⏱️ فَكِّرْ</button>
+        ${track ? '<button type="button" class="btn coral small full" data-act="chart">📊 النَّتَائِجُ</button>' : ''}
+      </div>
+      ${track ? '<div class="chart" aria-live="polite"></div>' : ''}
+    </div>`;
+
+  let chartShown = false, revealed = false;
+  const renderChart = () => {
+    const box = $('.chart', el);
+    const total = st.votes.reduce((a, b) => a + b, 0);
+    if (!total) { box.innerHTML = '<div class="chart-empty">أَدْخِلِ الأَصْوَاتَ أَوَّلًا.</div>'; return; }
+    box.innerHTML = '';
+    st.votes.forEach((v, i) => {
+      const row = document.createElement('div');
+      row.className = 'bar-row' + (revealed && st.correct.includes(i) ? ' correct' : '');
+      row.innerHTML = `<span class="b-label">${cfg.labels[i]}</span><div class="bar-track"><div class="bar-fill"></div></div><span class="b-val">${v} · ${pct(v, total)}%</span>`;
+      box.appendChild(row);
+      requestAnimationFrame(() => requestAnimationFrame(() => { $('.bar-fill', row).style.width = pct(v, total) + '%'; }));
+    });
+  };
+
+  if (track) {
+    const counters = $('.counters', el), totalEl = $('.vp-total', el);
+    const updateTotal = () => {
+      const t = st.votes.reduce((a, b) => a + b, 0);
+      totalEl.textContent = `🙋 ${toAr(t)} مِنْ ${toAr(S.n)}`;
+      totalEl.classList.toggle('over', t > S.n);
+      if (chartShown) renderChart();
+    };
+    cfg.labels.forEach((lbl, i) => {
+      const row = document.createElement('div');
+      row.className = 'counter';
+      row.innerHTML = `<span class="c-label">${lbl}</span><span class="c-text"></span>`;
+      $('.c-text', row).textContent = (cfg.texts && cfg.texts[i]) || '';
+      row.appendChild(stepper(st.votes[i], v => { st.votes[i] = v; updateTotal(); }));
+      counters.appendChild(row);
+    });
+    updateTotal();
+  }
+
+  $('[data-act="timer"]', el).addEventListener('click', () => startTimer(el, cfg.seconds || S.think, cfg.msgs));
+  if (track) $('[data-act="chart"]', el).addEventListener('click', () => { chartShown = true; sfx.whoosh(); renderChart(); });
+
+  const aside = $('[data-aside]', currentScreen());
+  if (aside) {               // newest panel on top; earlier ones collapse but keep their results
+    $$('.vote-panel', aside).forEach(x => x.open = false);
+    aside.prepend(el);
+  }
+  activeVP = el;
+
+  return {
+    el,
+    reveal() { revealed = true; if (chartShown) renderChart(); },
+    showChart() { chartShown = true; renderChart(); }
+  };
+}
+
+/* =========================================================
+   CONCEPT CHECK (closed question, voted by the class)
+   ========================================================= */
+function conceptCheck(cfg) {
+  const card = document.createElement('div');
+  card.className = 'check-card';
+  card.innerHTML = `<p class="check-q"></p>${chatCue(cfg.options.length)}<div class="options choice-group live"></div><div class="check-fb" aria-live="polite"></div><div class="next-row"></div>`;
+  $('.check-q', card).textContent = '🤔 ' + cfg.question;
+  const group = $('.options', card);
+  cfg.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'option';
+    b.dataset.key = i + 1;
+    b.innerHTML = `<span class="opt-badge" aria-hidden="true">${toAr(i + 1)}</span><span></span>`;
+    b.lastChild.textContent = opt.text;
+    b.addEventListener('click', () => {
+      if (opt.correct) {
+        sfx.chime();
+        b.classList.add('correct');
+        group.classList.remove('live');
+        $$('.option', card).forEach(x => x.disabled = true);
+        vp.reveal();
+        showFeedback($('.check-fb', card), 'ok', cfg.okText);
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'btn coral next-btn';
+        next.textContent = cfg.nextLabel;
+        next.addEventListener('click', cfg.onNext);
+        $('.next-row', card).appendChild(next);
+        next.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        sfx.thud();
+        b.classList.add('incorrect');
+        shake(b);
+        showFeedback($('.check-fb', card), 'hint', cfg.wrongHint);
+      }
+    });
+    group.appendChild(b);
+  });
+  cfg.container.innerHTML = '';
+  cfg.container.appendChild(card);
+  const vp = votePanel({ qid: cfg.qid, title: cfg.question, labels: cfg.options.map((_, i) => toAr(i + 1)),
+                         texts: cfg.options.map(o => o.text), correct: cfg.options.map((o, i) => o.correct ? i : -1).filter(i => i >= 0) });
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+}
+
+/* =========================================================
+   SCREEN 0: WELCOME
+   ========================================================= */
+$('#saraBig').innerHTML = saraSVG();
+$$('[data-sara]').forEach(el => el.innerHTML = saraSVG());
+$$('[data-cue]').forEach(el => el.outerHTML = chatCue(+el.dataset.cue));
+
+$('#startBtn').addEventListener('click', () => {
+  audio();
+  S.startTime = new Date();
+  sfx.chime();
+  go('screen-r1', 1);
+  buildRound1();
+});
+
+/* =========================================================
+   SCREEN 1: ROUND 1 — EXTERNAL DESCRIPTION
+   ========================================================= */
+function buildRound1() {
+  $$('[data-aside]').forEach(x => x.innerHTML = '');
+  const grid = $('#r1Grid');
+  grid.innerHTML = '';
+  grid.classList.add('live');
+  $('#r1Feedback').innerHTML = '';
+  $('#r1Check').innerHTML = '';
+  MOTHERS.forEach((m, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'mom-card';
+    card.dataset.key = i + 1;
+    card.dataset.id = m.id;
+    card.setAttribute('aria-label', m.a11y);
+    card.innerHTML = `<span class="num-badge" aria-hidden="true">${toAr(i + 1)}</span>` + motherSVG(m) + `<span class="mom-name"></span>`;
+    $('.mom-name', card).textContent = m.label;
+    card.addEventListener('click', () => onRound1Pick(m, card));
+    grid.appendChild(card);
+  });
+  R1.vp = votePanel({ qid: 'q1', title: 'الجَوْلَةُ ١: أَيُّ أُمٍّ تُطَابِقُ الشَّكْلَ؟',
+                      labels: ['١', '٢', '٣', '٤'], texts: MOTHERS.map(m => m.label), correct: [1, 2] });
+}
+const R1 = { vp: null };
+
+function onRound1Pick(m, card) {
+  if (!m.match) {
+    sfx.thud();
+    card.classList.add('wrong');
+    shake(card);
+    showFeedback($('#r1Feedback'), 'hint', '👀 اُنْظُرْ إِلَى الشَّعْرِ وَالنَّظَّارَاتِ وَالقَمِيصِ.');
+    return;
+  }
+  sfx.chime();
+  $('#r1Grid').classList.remove('live');
+  $$('#r1Grid .mom-card').forEach(c => {
+    const isMatch = MOTHERS.find(x => x.id == c.dataset.id).match;
+    c.classList.remove('wrong');
+    c.classList.add(isMatch ? 'glow' : 'dim');
+    c.disabled = true;
+  });
+  R1.vp.reveal();
+  $('#r1Feedback').innerHTML = '';
+  conceptCheck({
+    container: $('#r1Check'), qid: 'q2',
+    question: 'بَقِيَتْ أُمَّانِ. كَيْفَ عَرَفْنَا؟',
+    options: [
+      { text: '👁️ مِنْ شَكْلِهِمَا', correct: true },
+      { text: '🍕 مِنْ طَعَامِهِمَا المُفَضَّلِ', correct: false }
+    ],
+    wrongHint: '🤔 هَلْ نَرَى الطَّعَامَ فِي الصُّورَةِ؟',
+    okText: 'الوَصْفُ الخَارِجِيُّ = مَا نَرَاهُ بِالعَيْنِ 👁️',
+    nextLabel: 'الجَوْلَةُ ٢ ←',
+    onNext: () => { go('screen-r2', 2); buildRound2(); }
+  });
+}
+
+/* =========================================================
+   SCREEN 2: ROUND 2 — INTERNAL DESCRIPTION + DISCUSSION
+   ========================================================= */
+const CANDIDATES = [
+  { label: 'الأُمُّ (أ)', look: 1, correct: false, mood: 'impatient', sayClass: 'harsh',
+    say: 'هَيَّا بِسُرْعَةٍ! لَا وَقْتَ لَدَيَّ لِمُسَاعَدَةِ أَحَدٍ!',
+    a11y: 'الأم أ تقول: هيا بسرعة! لا وقت لدي لمساعدة أحد!' },
+  { label: 'الأُمُّ (ب)', look: 2, correct: true, mood: 'warm', sayClass: 'kind',
+    say: 'لَا بَأْسَ يَا بَطَلُ، سَأُسَاعِدُكَ فِي جَمْعِ كُتُبِكَ بِكُلِّ سُرُورٍ.',
+    a11y: 'الأم ب تقول: لا بأس يا بطل، سأساعدك في جمع كتبك بكل سرور.' }
+];
+const R2_BUBBLE_HTML = $('#r2Bubble').innerHTML;
+const R2 = { vp: null };
+
+function buildRound2() {
+  const grid = $('#r2Grid');
+  grid.innerHTML = '';
+  grid.classList.add('live');
+  $('#r2Feedback').innerHTML = '';
+  $('#r2Check').innerHTML = '';
+  const bubble = $('#r2Bubble');
+  bubble.classList.remove('cheer');
+  bubble.innerHTML = R2_BUBBLE_HTML;
+  CANDIDATES.forEach((c, i) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'mom-card';
+    card.dataset.key = i + 1;
+    card.setAttribute('aria-label', c.a11y);
+    card.innerHTML = `<span class="num-badge" aria-hidden="true">${toAr(i + 1)}</span><div class="mom-say ${c.sayClass}"></div>` +
+      motherSVG({ ...MOTHERS[c.look], mood: c.mood }) + `<span class="mom-name"></span>`;
+    $('.mom-say', card).textContent = '«' + c.say + '»';
+    $('.mom-name', card).textContent = c.label;
+    card.addEventListener('click', () => onRound2Pick(c, card));
+    grid.appendChild(card);
+  });
+  R2.vp = votePanel({ qid: 'q3', title: 'الجَوْلَةُ ٢: أَيُّ الأُمَّيْنِ هِيَ أُمُّ سَارَةَ؟',
+                      labels: ['١', '٢'], texts: CANDIDATES.map(c => c.label), correct: [1] });
+}
+
+function onRound2Pick(c, card) {
+  if (!c.correct) {
+    sfx.thud();
+    card.classList.add('wrong');
+    shake(card);
+    showFeedback($('#r2Feedback'), 'hint', '🤔 هَلْ فِي كَلَامِهَا صَبْرٌ وَحَنَانٌ؟');
+    return;
+  }
+  sfx.fanfare();
+  confetti();
+  $('#r2Grid').classList.remove('live');
+  $$('#r2Grid .mom-card').forEach(x => {
+    x.disabled = true;
+    x.classList.remove('wrong');
+    x.classList.add(x === card ? 'winner' : 'dim');
+  });
+  R2.vp.reveal();
+  $('#r2Feedback').innerHTML = '';
+  const bubble = $('#r2Bubble');
+  bubble.classList.add('cheer');
+  bubble.textContent = '🎉 وَجَدْتُمْ أُمِّي!';
+
+  conceptCheck({
+    container: $('#r2Check'), qid: 'q4',
+    question: 'مَا الَّذِي مَيَّزَ أُمَّ سَارَةَ؟',
+    options: [
+      { text: '❤️ الحَنَانُ وَالصَّبْرُ', correct: true },
+      { text: '👚 لَوْنُ القَمِيصِ', correct: false }
+    ],
+    wrongHint: '👁️ القَمِيصُ نَرَاهُ بِالعَيْنِ. فَكِّرْ فِي القَلْبِ ❤️',
+    okText: 'الوَصْفُ الدَّاخِلِيُّ = الأَخْلَاقُ وَالتَّصَرُّفَاتُ ❤️',
+    nextLabel: '💬 سُؤَالٌ ←',
+    onNext: showDiscussion
+  });
+}
+
+function showDiscussion() {
+  const q = 'لِمَاذَا لَمْ يَكْفِ الشَّكْلُ؟';
+  const card = document.createElement('div');
+  card.className = 'discuss-card';
+  card.innerHTML = `
+    <p class="check-q">💬 <span></span></p>
+    <div class="next-row">
+      <button type="button" class="btn ghost small" data-a="model">💡 الإِجَابَةُ</button>
+      <button type="button" class="btn coral next-btn" data-a="next">الجَوْلَةُ ٣ ←</button>
+    </div>
+    <div class="model-slot"></div>`;
+  $('.check-q span', card).textContent = q;
+  $('[data-a="model"]', card).addEventListener('click', e => {
+    e.currentTarget.disabled = true;
+    sfx.chime();
+    $('.model-slot', card).innerHTML = '<div class="model-answer">✨ لِأَنَّ الشَّكْلَ يَنْطَبِقُ عَلَى الأُمَّيْنِ، فَاحْتَجْنَا إِلَى صِفَاتِ القَلْبِ ❤️.</div>';
+  });
+  $('[data-a="next"]', card).addEventListener('click', () => { go('screen-r3', 3); buildSorting(); });
+  const box = $('#r2Check');
+  box.appendChild(card);
+  votePanel({ qid: 'discuss', title: q, labels: [], track: false, seconds: 30 });
+  setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+}
+
+/* =========================================================
+   SCREEN 3: SORTING — external (eye) or internal (heart)?
+   ========================================================= */
+const SORT_TRAITS = [
+  { text: 'طَوِيلَةُ القَامَةِ', kind: 'ext' },
+  { text: 'كَرِيمَةٌ', kind: 'int' },
+  { text: 'شَعْرُهَا أَسْوَدُ', kind: 'ext' },
+  { text: 'صَادِقَةٌ', kind: 'int' },
+  { text: 'تَرْتَدِي فُسْتَانًا أَزْرَقَ', kind: 'ext' },
+  { text: 'مُتَوَاضِعَةٌ', kind: 'int' },
+  { text: 'عَيْنَاهَا عَسَلِيَّتَانِ', kind: 'ext' },
+  { text: 'شُجَاعَةٌ', kind: 'int' }
+];
+const SORT = { i: 0, wrongThis: false, busy: false };
+
+function buildSorting() {
+  S.sort = [];
+  SORT.i = 0;
+  $$('#baskets .chips').forEach(c => c.innerHTML = '');
+  $$('#baskets .basket').forEach(b => b.disabled = false);
+  $('#baskets').classList.add('live');
+  $('#sortFeedback').innerHTML = '';
+  $('#sortNext').innerHTML = '';
+  votePanel({ qid: 'sort', title: '', labels: [], track: false });
+  showTrait();
+}
+
+function showTrait() {
+  const t = SORT_TRAITS[SORT.i];
+  SORT.wrongThis = false;
+  SORT.busy = false;
+  $('#sortCount').textContent = `${toAr(SORT.i + 1)} مِنْ ${toAr(SORT_TRAITS.length)}`;
+  const slot = $('#traitSlot');
+  slot.innerHTML = '<div class="trait-card"></div>';
+  slot.firstChild.textContent = t.text;
+  $('#sortFeedback').innerHTML = '';
+}
+
+$$('#baskets .basket').forEach(b => b.addEventListener('click', () => {
+  if (SORT.busy || SORT.i >= SORT_TRAITS.length) return;
+  const t = SORT_TRAITS[SORT.i];
+  if (b.dataset.kind !== t.kind) {
+    sfx.thud();
+    shake(b);
+    SORT.wrongThis = true;
+    showFeedback($('#sortFeedback'), 'hint', '🤔 نَرَاهَا بِالعَيْنِ 👁️ أَمْ نَشْعُرُ بِهَا بِالقَلْبِ ❤️؟');
+    return;
+  }
+  SORT.busy = true;
+  sfx.chime();
+  S.sort.push({ text: t.text, kind: t.kind, firstTry: !SORT.wrongThis });
+  const card = $('#traitSlot .trait-card');
+  card.classList.add(t.kind === 'ext' ? 'fly-ext' : 'fly-int');
+  setTimeout(() => {
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    chip.textContent = t.text;
+    $('.chips', b).appendChild(chip);
+    SORT.i++;
+    if (SORT.i < SORT_TRAITS.length) { showTrait(); return; }
+    // all sorted
+    $('#traitSlot').innerHTML = '';
+    $('#sortCount').textContent = '';
+    $('#baskets').classList.remove('live');
+    $$('#baskets .basket').forEach(x => x.disabled = true);
+    sfx.fanfare();
+    confetti();
+    const first = S.sort.filter(x => x.firstTry).length;
+    showFeedback($('#sortFeedback'), 'ok', `🎉 أَحْسَنْتُمْ! ${toAr(first)} مِنْ ${toAr(SORT_TRAITS.length)} صَحِيحَةٌ مِنْ أَوَّلِ مَرَّةٍ.`);
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'btn coral next-btn';
+    next.textContent = 'الجَوْلَةُ ٤ ←';
+    next.addEventListener('click', () => { go('screen-r4', 4); buildDrawing(); });
+    $('#sortNext').appendChild(next);
+  }, 560);
+}));
+
+/* =========================================================
+   SCREEN 4: DRAW YOUR MOTHER — drawing + traits, posted on the Arabic channel
+   ========================================================= */
+const INT_TRAITS = ['حَنُونٌ وَعَطُوفَةٌ', 'صَبُورَةٌ وَهَادِئَةٌ', 'مُتَعَاوِنَةٌ وَمُضَحِّيَةٌ', 'ذَكِيَّةٌ وَحَكِيمَةٌ'];
+const DRAW_MSGS = ['✏️ اِرْسُمْ وَاكْتُبْ...', '📸 اُنْشُرِ الآنَ!'];
+
+function buildDrawing() {
+  const chips = (box, list) => { box.innerHTML = ''; list.forEach(t => { const c = document.createElement('span'); c.textContent = t; box.appendChild(c); }); };
+  chips($('#wbInt'), INT_TRAITS);
+  const box = $('#postStepper');
+  box.replaceWith(Object.assign(stepper(S.posted, v => { S.posted = v; }), { id: 'postStepper' }));
+  $('#postOf').textContent = `مِنْ ${toAr(S.n)}`;
+
+  // aside: drawing timer with a choice of 3 / 5 / 7 minutes
+  const vp = votePanel({ qid: 'draw', title: '', labels: [], track: false, seconds: 300, msgs: DRAW_MSGS });
+  const tBtn = $('[data-act="timer"]', vp.el);
+  tBtn.textContent = '⏱️ ٥ دَقَائِقَ';
+  $('.ring .num', vp.el).textContent = clock(300);
+  const row = document.createElement('div');
+  row.className = 'vp-actions';
+  [[3, '٣ دَقَائِقَ'], [7, '٧ دَقَائِقَ']].forEach(([m, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ghost small';
+    b.textContent = '⏱️ ' + label;
+    b.addEventListener('click', () => startTimer(vp.el, m * 60, DRAW_MSGS));
+    row.appendChild(b);
+  });
+  $('.vp-body', vp.el).appendChild(row);
+}
+$('#toExit').addEventListener('click', () => { go('screen-r5', 5); buildExit(); });
+
+/* =========================================================
+   SCREEN 5: EXIT TICKET
+   ========================================================= */
+function buildExit() {
+  const box = $('#exitStepper');
+  box.replaceWith(Object.assign(stepper(S.exitCount, v => { S.exitCount = v; paintExit(); }), { id: 'exitStepper' }));
+  paintExit();
+  votePanel({ qid: 'exit', title: '', labels: [], track: false, seconds: 60 });
+}
+function paintExit() { $('#exitOf').textContent = `مِنْ ${toAr(S.n)}`; }
+$('#toSummary').addEventListener('click', () => { go('screen-summary', 6); buildSummary(); sfx.fanfare(); confetti(); });
+
+/* =========================================================
+   SCREEN 6: SUMMARY DASHBOARD
+   ========================================================= */
+const Q_ORDER = ['q1', 'q2', 'q3', 'q4'];
+function qResult(st) {
+  const total = st.votes.reduce((a, b) => a + b, 0);
+  const right = st.correct.reduce((a, i) => a + (st.votes[i] || 0), 0);
+  return { total, right, p: pct(right, total) };
+}
+function durationText() {
+  const secs = Math.max(0, Math.round((new Date() - S.startTime) / 1000));
+  return { mm: Math.floor(secs / 60), ss: secs % 60 };
+}
+const fmtPct = p => p == null ? '—' : p + '%';
+
+function buildSummary() {
+  const res = Q_ORDER.filter(q => S.stats[q]).map(q => ({ q, st: S.stats[q], ...qResult(S.stats[q]) }));
+  const voted = res.filter(r => r.total > 0);
+  const maxVoters = Math.max(0, ...res.map(r => r.total));
+  const avg = voted.length ? Math.round(voted.reduce((a, r) => a + r.p, 0) / voted.length) : null;
+  const sortFirst = S.sort.filter(x => x.firstTry).length;
+  const d = durationText();
+  const avgOf = arr => { const v = arr.filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const byQ = id => (res.find(r => r.q === id) || {}).p ?? null;
+  const crit1 = avgOf([byQ('q1'), byQ('q2')]);
+  const crit2 = avgOf([byQ('q3'), byQ('q4'), pct(sortFirst, SORT_TRAITS.length)]);
+  const crit3 = pct(S.exitCount, S.n);
+
+  $('#summaryBody').innerHTML = `
+    <div class="tiles">
+      <div class="tile"><div class="t-val">${fmtPct(pct(maxVoters, S.n))}</div><div class="t-lbl">🙋 المُشَارَكَةُ</div></div>
+      <div class="tile"><div class="t-val">${fmtPct(avg)}</div><div class="t-lbl">✅ إِجَابَاتٌ صَحِيحَةٌ</div></div>
+      <div class="tile"><div class="t-val">${sortFirst}/${SORT_TRAITS.length}</div><div class="t-lbl">🧺 الفَرْزُ</div></div>
+      <div class="tile"><div class="t-val">${S.posted}/${S.n}</div><div class="t-lbl">🎨 الرَّسْمَاتُ</div></div>
+      <div class="tile"><div class="t-val">${S.exitCount}/${S.n}</div><div class="t-lbl">🎟️ بِطَاقَاتُ الخُرُوجِ</div></div>
+      <div class="tile"><div class="t-val">${d.mm}:${String(d.ss).padStart(2, '0')}</div><div class="t-lbl">⏱️ المُدَّةُ</div></div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>السُّؤَالُ</th><th>الأَصْوَاتُ</th><th>صَحِيحٌ</th></tr></thead>
+      <tbody>${res.map(r => `<tr><td></td><td><span class="pct">${r.total || '—'}</span></td><td><span class="pct">${r.total ? `${r.right} (${r.p}%)` : '—'}</span></td></tr>`).join('')}</tbody>
+    </table></div>
+    <div class="sum-grid">
+      <div class="sum-card"><h3>✅ مَعَايِيرُ النَّجَاحِ</h3>
+        <div class="crit"><span>أُحَدِّدُ الصِّفَاتِ الخَارِجِيَّةَ</span><span class="pct">${fmtPct(crit1)}</span></div>
+        <div class="crit"><span>أُحَدِّدُ الصِّفَاتِ الدَّاخِلِيَّةَ</span><span class="pct">${fmtPct(crit2)}</span></div>
+        <div class="crit"><span>أَكْتُبُ جُمْلَةً بِصِفَتَيْنِ</span><span class="pct">${fmtPct(crit3)}</span></div>
+      </div>
+      <div class="sum-card"><h3>🙋 قَيِّمْ نَفْسَكَ</h3>
+        <p style="margin:0;line-height:2.2">💬 👍 أَوْ ✋</p>
+      </div>
+    </div>`;
+  // question titles are inserted as text (not HTML)
+  $$('#summaryBody tbody tr').forEach((tr, i) => tr.firstChild.textContent = res[i].st.title);
+  $('#csvNote').innerHTML = '';
+}
+
+/* ---------- Class CSV export ---------- */
+function csvCell(v) {
+  let s = stripTashkeel(v == null ? '' : v);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+const pad = n => String(n).padStart(2, '0');
+
+$('#csvBtn').addEventListener('click', () => {
+  const now = new Date();
+  const d = durationText();
+  const rows = [['القسم', 'البند', 'التفصيل', 'العدد', 'النسبة']];
+  rows.push(['معلومات', 'التاريخ', '', `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`, '']);
+  rows.push(['معلومات', 'عدد التلاميذ', '', S.n, '']);
+  rows.push(['معلومات', 'مدة النشاط', '', `${d.mm}:${pad(d.ss)}`, '']);
+  Q_ORDER.filter(q => S.stats[q]).forEach(q => {
+    const st = S.stats[q], r = qResult(st);
+    st.votes.forEach((v, i) => rows.push(['تصويت', st.title, `الخيار ${i + 1}: ${st.texts[i]}${st.correct.includes(i) ? ' (صحيح)' : ''}`, v, fmtPct(pct(v, r.total))]));
+    rows.push(['تصويت', st.title, 'الإجابة الصحيحة من المحاولة الأولى', r.right, fmtPct(r.p)]);
+  });
+  S.sort.forEach(x => rows.push(['فرز الصفات', x.text, x.kind === 'ext' ? 'خارجية' : 'داخلية', x.firstTry ? 'صحيح من أول محاولة' : 'احتاج محاولة أخرى', '']));
+  rows.push(['لوحة صفات أمهاتنا', 'رسمات منشورة في قناة اللغة العربية', '', S.posted, fmtPct(pct(S.posted, S.n))]);
+  rows.push(['بطاقة الخروج', 'عدد الجمل المرسلة', '', S.exitCount, fmtPct(pct(S.exitCount, S.n))]);
+
+  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+  const filename = `نتائج_الصف_وصف_الأم_${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}.csv`;
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  sfx.chime();
+  showFeedback($('#csvNote'), 'ok', '✅ تَمَّ التَّنْزِيلُ.');
+});
+
+/* ---------- Restart ---------- */
+$('#restartBtn').addEventListener('click', () => {
+  Object.assign(S, { stats: {}, sort: [], posted: 0, exitCount: 0, startTime: null });
+  go('screen-start', 0);
+});
+
+/* =========================================================
+   TEACHER KEYBOARD SHORTCUTS
+   1–4 choose · T timer · R results · Space next · F fullscreen
+   ========================================================= */
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const tgt = e.target instanceof Element ? e.target : document.body;
+  if (tgt.matches('input, select, textarea')) return;
+  const k = e.key.toLowerCase();
+
+  const screen = currentScreen();
+  if (/^[1-8]$/.test(k)) {
+    const group = $$('.choice-group.live', screen).pop();
+    const btn = group && $(`[data-key="${k}"]:not(:disabled)`, group);
+    if (btn) { e.preventDefault(); btn.click(); }
+    return;
+  }
+  const inAside = sel => activeVP && screen.contains(activeVP) && $(sel, activeVP);
+  if (k === 't' && inAside('[data-act="timer"]')) { e.preventDefault(); inAside('[data-act="timer"]').click(); }
+  else if (k === 'r' && inAside('[data-act="chart"]')) { e.preventDefault(); inAside('[data-act="chart"]').click(); }
+  else if (k === 'f') { e.preventDefault(); toggleFullscreen(); }
+  else if (k === ' ' && !tgt.matches('button')) {
+    const next = $$('.next-btn', screen).filter(b => b.offsetParent && !b.disabled).pop();
+    if (next) { e.preventDefault(); next.click(); }
+  }
+});
+
+applyTashkeel();
+</script>
+</body>
+</html>
