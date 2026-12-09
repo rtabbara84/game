@@ -77,6 +77,8 @@ main{max-width:1240px;margin:0 auto;padding:16px 16px 48px}
 @keyframes screenIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 .panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:2px solid var(--line);padding:clamp(16px,2.4vw,28px)}
 .round-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,360px);gap:18px;align-items:start}
+.round-layout:has(> .aside:empty){grid-template-columns:1fr}
+.aside:empty{display:none}
 .aside{position:sticky;top:96px;display:grid;gap:14px;max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain;padding:4px}
 .round-title{
   font-family:var(--font-head);font-weight:900;font-size:clamp(1.15em,2.4vw,1.45em);line-height:2;
@@ -228,15 +230,6 @@ h1.title{font-family:var(--font-head);font-weight:900;font-size:clamp(1.5em,3.6v
 .vote-panel:not([open]) > summary::after{transform:rotate(90deg)}
 .vp-body{padding:12px 14px;display:grid;gap:10px}
 .vp-q{font-size:.72em;font-weight:600;color:var(--ink-soft);line-height:2;margin:0}
-.timer-box{display:flex;align-items:center;gap:12px}
-.ring{position:relative;width:76px;height:76px;flex:0 0 auto}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-head);font-weight:900;font-size:1.25em;line-height:1;direction:ltr}
-.ring .num.long{font-size:.85em}
-.ring-bg{fill:none;stroke:#EFE7FF;stroke-width:9}
-.ring-fg{fill:none;stroke:var(--primary);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
-.ring.urgent .ring-fg{stroke:var(--coral)}
-.timer-msg{font-size:.74em;font-weight:700;line-height:2}
 .counters{display:grid;gap:6px}
 .counter{display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;align-items:center;gap:8px}
 .counter .c-label{
@@ -596,7 +589,6 @@ tr:last-child td{border-bottom:0}
    ========================================================= */
 const S = {
   n: 25,                 // students in the session
-  think: 20,             // think-time seconds
   stats: {},             // per-question vote data { title, labels, votes[], correct[] }
   sort: [],              // per-trait results { text, kind, firstTry }
   posted: 0,             // drawings posted on the Arabic channel
@@ -1020,7 +1012,6 @@ const STEP_LABELS = [
   '🎉 أَحْسَنْتُمْ!'
 ];
 function go(id, step) {
-  stopTimer();
   $$('.screen').forEach(s => s.classList.remove('active'));
   const el = $('#' + id);
   el.classList.add('active');
@@ -1089,52 +1080,8 @@ function stepper(initial, onChange, keyAttr) {
 }
 
 /* =========================================================
-   THINK TIMER (one at a time)
-   ========================================================= */
-let timer = null;
-const RING_LEN = 2 * Math.PI * 30;
-function stopTimer() { if (timer) { clearInterval(timer.id); timer = null; } }
-
-const THINK_MSGS = ['🤫 فَكِّرْ...', '💬 اُكْتُبِ الآنَ!'];
-const clock = n => n >= 60 ? toAr(`${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`) : toAr(n);
-
-function startTimer(box, seconds = S.think, msgs = THINK_MSGS) {
-  stopTimer();
-  audio();
-  const ring = $('.ring', box), num = $('.num', box), fg = $('.ring-fg', box), msg = $('.timer-msg', box);
-  let left = seconds;
-  num.classList.toggle('long', seconds >= 60);
-  const paint = () => {
-    num.textContent = clock(left);
-    fg.style.strokeDashoffset = RING_LEN * (1 - left / seconds);
-    ring.classList.toggle('urgent', left <= 5);
-  };
-  msg.textContent = msgs[0];
-  fg.style.transition = 'none'; paint(); void fg.offsetWidth; fg.style.transition = '';
-  timer = { id: setInterval(() => {
-    left--;
-    paint();
-    if (left > 0 && left <= 3) sfx.tick();
-    if (left <= 0) {
-      stopTimer();
-      sfx.chime();
-      msg.textContent = msgs[1];
-    }
-  }, 1000) };
-}
-
-function timerHTML() {
-  return `<div class="timer-box">
-      <div class="ring" aria-hidden="true"><svg viewBox="0 0 76 76"><circle class="ring-bg" cx="38" cy="38" r="30"/>
-        <circle class="ring-fg" cx="38" cy="38" r="30" stroke-dasharray="${RING_LEN}" stroke-dashoffset="0"/></svg>
-        <span class="num">${toAr(S.think)}</span></div>
-      <div class="timer-msg" aria-live="polite"></div>
-    </div>`;
-}
-
-/* =========================================================
    VOTE PANEL (lives in the aside of the current screen)
-   cfg: { qid, title, labels:[short], texts:[long], correct:[idx], track:true, seconds, msgs }
+   cfg: { qid, title, labels:[short], texts:[long], correct:[idx] }
    ========================================================= */
 function votePanel(cfg) {
   const track = cfg.track !== false;
@@ -1147,12 +1094,10 @@ function votePanel(cfg) {
   el.className = 'vote-panel';
   el.open = true;
   el.innerHTML = `
-    <summary>${track ? '🗳️ التَّصْوِيتُ' : '⏱️ المُؤَقِّتُ'}</summary>
+    <summary>🗳️ التَّصْوِيتُ</summary>
     <div class="vp-body">
-      ${timerHTML()}
       ${track ? '<div class="counters"></div><div class="vp-total"></div>' : ''}
       <div class="vp-actions">
-        <button type="button" class="btn small full" data-act="timer">⏱️ فَكِّرْ</button>
         ${track ? '<button type="button" class="btn coral small full" data-act="chart">📊 النَّتَائِجُ</button>' : ''}
       </div>
       ${track ? '<div class="chart" aria-live="polite"></div>' : ''}
@@ -1192,7 +1137,6 @@ function votePanel(cfg) {
     updateTotal();
   }
 
-  $('[data-act="timer"]', el).addEventListener('click', () => startTimer(el, cfg.seconds || S.think, cfg.msgs));
   if (track) $('[data-act="chart"]', el).addEventListener('click', () => { chartShown = true; sfx.whoosh(); renderChart(); });
 
   const aside = $('[data-aside]', currentScreen());
@@ -1426,7 +1370,6 @@ function showDiscussion() {
   $('[data-a="next"]', card).addEventListener('click', () => { go('screen-r3', 3); buildSorting(); });
   const box = $('#r2Check');
   box.appendChild(card);
-  votePanel({ qid: 'discuss', title: q, labels: [], track: false, seconds: 30 });
   setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
 }
 
@@ -1453,7 +1396,6 @@ function buildSorting() {
   $('#baskets').classList.add('live');
   $('#sortFeedback').innerHTML = '';
   $('#sortNext').innerHTML = '';
-  votePanel({ qid: 'sort', title: '', labels: [], track: false });
   showTrait();
 }
 
@@ -1512,7 +1454,6 @@ $$('#baskets .basket').forEach(b => b.addEventListener('click', () => {
    SCREEN 4: DRAW YOUR MOTHER — drawing + traits, posted on the Arabic channel
    ========================================================= */
 const INT_TRAITS = ['حَنُونٌ وَعَطُوفَةٌ', 'صَبُورَةٌ وَهَادِئَةٌ', 'مُتَعَاوِنَةٌ وَمُضَحِّيَةٌ', 'ذَكِيَّةٌ وَحَكِيمَةٌ'];
-const DRAW_MSGS = ['✏️ اِرْسُمْ وَاكْتُبْ...', '📸 اُنْشُرِ الآنَ!'];
 
 function buildDrawing() {
   const chips = (box, list) => { box.innerHTML = ''; list.forEach(t => { const c = document.createElement('span'); c.textContent = t; box.appendChild(c); }); };
@@ -1521,22 +1462,6 @@ function buildDrawing() {
   box.replaceWith(Object.assign(stepper(S.posted, v => { S.posted = v; }), { id: 'postStepper' }));
   $('#postOf').textContent = `مِنْ ${toAr(S.n)}`;
 
-  // aside: drawing timer with a choice of 3 / 5 / 7 minutes
-  const vp = votePanel({ qid: 'draw', title: '', labels: [], track: false, seconds: 300, msgs: DRAW_MSGS });
-  const tBtn = $('[data-act="timer"]', vp.el);
-  tBtn.textContent = '⏱️ ٥ دَقَائِقَ';
-  $('.ring .num', vp.el).textContent = clock(300);
-  const row = document.createElement('div');
-  row.className = 'vp-actions';
-  [[3, '٣ دَقَائِقَ'], [7, '٧ دَقَائِقَ']].forEach(([m, label]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn ghost small';
-    b.textContent = '⏱️ ' + label;
-    b.addEventListener('click', () => startTimer(vp.el, m * 60, DRAW_MSGS));
-    row.appendChild(b);
-  });
-  $('.vp-body', vp.el).appendChild(row);
 }
 $('#toExit').addEventListener('click', () => { go('screen-r5', 5); buildExit(); });
 
@@ -1547,7 +1472,6 @@ function buildExit() {
   const box = $('#exitStepper');
   box.replaceWith(Object.assign(stepper(S.exitCount, v => { S.exitCount = v; paintExit(); }), { id: 'exitStepper' }));
   paintExit();
-  votePanel({ qid: 'exit', title: '', labels: [], track: false, seconds: 60 });
 }
 function paintExit() { $('#exitOf').textContent = `مِنْ ${toAr(S.n)}`; }
 $('#toSummary').addEventListener('click', () => { go('screen-summary', 6); buildSummary(); sfx.fanfare(); confetti(); });
@@ -1652,7 +1576,7 @@ $('#restartBtn').addEventListener('click', () => {
 
 /* =========================================================
    TEACHER KEYBOARD SHORTCUTS
-   1–4 choose · T timer · R results · Space next · F fullscreen
+   1–4 choose · R results · Space next · F fullscreen
    ========================================================= */
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1668,8 +1592,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   const inAside = sel => activeVP && screen.contains(activeVP) && $(sel, activeVP);
-  if (k === 't' && inAside('[data-act="timer"]')) { e.preventDefault(); inAside('[data-act="timer"]').click(); }
-  else if (k === 'r' && inAside('[data-act="chart"]')) { e.preventDefault(); inAside('[data-act="chart"]').click(); }
+  if (k === 'r' && inAside('[data-act="chart"]')) { e.preventDefault(); inAside('[data-act="chart"]').click(); }
   else if (k === 'f') { e.preventDefault(); toggleFullscreen(); }
   else if (k === ' ' && !tgt.matches('button')) {
     const next = $$('.next-btn', screen).filter(b => b.offsetParent && !b.disabled).pop();
