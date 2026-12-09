@@ -121,6 +121,10 @@ h1.title{font-family:var(--font-head);font-weight:900;font-size:clamp(1.5em,3.6v
 .info-card{border-radius:18px;padding:10px 16px;border:2px solid var(--line);background:#FFFCF7}
 .info-card h3{font-family:var(--font-head);font-weight:800;font-size:.95em;margin:0;line-height:2}
 .info-card{margin:14px 0 18px}
+.count-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;font-weight:800;font-family:var(--font-head)}
+.count-row input{width:4.5em;min-height:52px;padding:4px 10px;border:3px solid var(--line);border-radius:14px;font:inherit;font-size:1.1em;text-align:center;background:#fff}
+.count-row input:focus{outline:none;border-color:var(--primary)}
+.count-row.bad input{border-color:var(--coral)}
 .goal-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .goal-list li{display:flex;align-items:center;gap:10px;font-weight:600;line-height:2.1}
 .goal-list li span{font-size:1.3em;line-height:1.6}
@@ -409,6 +413,9 @@ tr:last-child td{border-bottom:0}
             <li><span aria-hidden="true">✍️</span>نَصِفُ أُمَّهَاتِنَا.</li>
           </ul>
         </div>
+        <label class="count-row">👥 عَدَدُ التَّلَامِيذِ اليَوْمَ:
+          <input type="number" id="setN" min="1" max="60" value="25" inputmode="numeric">
+        </label>
         <button class="btn coral block next-btn" id="startBtn" type="button">اِبْدَأْ 🚀</button>
       </div>
     </div>
@@ -1209,6 +1216,16 @@ $$('[data-cue]').forEach(el => el.outerHTML = chatCue(+el.dataset.cue));
 
 $('#startBtn').addEventListener('click', () => {
   audio();
+  const n = parseInt($('#setN').value, 10);
+  if (!(n >= 1 && n <= 60)) {            // ask for a real class size before starting
+    sfx.thud();
+    $('.count-row').classList.add('bad');
+    shake($('.count-row'));
+    $('#setN').focus();
+    return;
+  }
+  $('.count-row').classList.remove('bad');
+  S.n = n;
   S.startTime = new Date();
   sfx.chime();
   go('screen-r1', 1);
